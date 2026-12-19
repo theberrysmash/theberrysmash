@@ -1185,3 +1185,7 @@ Operator rescheduled slot f0475649-05f6-4cbb-a5a1-2c2e3062b7ba from Dec 23 13:00
 
 ### Integrated QA — historical conversion and cutoff
 Operator converted moved slot f0475649-05f6-4cbb-a5a1-2c2e3062b7ba; live status converted, price 200, wallet 450. Rollback-only fixture moved remaining booked slot within six hours; actual conversion RPC rejected with expected cutoff exception. No durable fixture changes. Conversion defect closed; next admin walk-in integrated QA, reschedule cutoff separately remains pending.
+
+
+### Walk-in Admin View correction
+Operator reported all dates unavailable. Owner approved targeted admin-only correction. App.jsx 672b763 allows maintenance_booking in walkInChoices. Backend 60955c3 calls existing five-argument validator with true only after existing administrator check; recovery d33b34a. Rollback mixed 450 and nonadmin rejection passed. Exact backend applied and readback active; maintenance unchanged. Vercel latest still 6837c70, no automatic deployment observed. Next consolidated preview and rendered walk-in acceptance; no production promotion.
