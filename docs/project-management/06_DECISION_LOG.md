@@ -1,5 +1,8 @@
 # Decision log
 
+## 2026-12-20 — Approved stacked court timetable
+Owner superseded compact vertical columns with one timetable per enabled court, centered title, Morning (<11), Afternoon (11–17), Evening (17 onward), time range beside existing availability button. Commits 4baac65701ed92bd4cd9d8c58c894151f9554d19 and 742fe9b7d747859a44ee5645600332d07ad94f98. Existing selected-court availability and checkout guards retained; other courts show Check availability until selected. Existing full-day closure behavior retained (switching from closed court requires follow-up if expansion enabled). Preview dpl_FTKJhPVfdgKYLkgqP8iXzUhfk1G1 https://courtflow-ls12s28k9-iseany.vercel.app. Build/visual acceptance pending. No DB changes or production promotion. Next verify build, owner visual review and release approval.
+
 ## 2026-12-20 — Customer calendar visibility
 Owner superseded the frosted-glass proposal: disabled courts must be omitted entirely from customer timetable columns; glass deferred. Commit `5f512ce7cde07e6cfb07ae9aa108887971e1499c` filters headers, cells and colgroup by booking_enabled, adjusts section span and minimum width, and handles zero enabled courts. Source readback checked; build and browser acceptance pending. No database changes or production promotion authorized. Next: verify preview and owner visual acceptance before production update; reopening remains separately gated.
 ## 2026-12-11 — Approved project realignment
