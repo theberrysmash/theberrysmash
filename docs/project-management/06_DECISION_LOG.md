@@ -485,3 +485,7 @@ All transaction processing fees must derive from configurable payment fee settin
 
 ### 2026-12-19 — Transaction reference required
 Owner explicitly confirmed manual GCash transaction reference remains mandatory; full reference or last four digits accepted. Receipt remains required and staff verifies funds. Supersedes any optional-reference proposal. No business-rule expansion.
+
+
+### 2026-12-19 — Conversion correction
+Owner approved conversion credit equal to historical slot rental price, excluding processing fees. Preserve prior completed records, 12-hour rule and duplicate protection.
