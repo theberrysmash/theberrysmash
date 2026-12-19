@@ -1,3 +1,6 @@
+# 2026-12-20 — Events empty-state refinement
+Owner approved option 1 only: centered borderless No upcoming events. Existing heading, typography and other content unchanged. Commit c5da7fc404deb9b35037b67e3a2aff429637c2f4. No event activation or database changes. Batch with accepted calendar for next release; build and rendered verification pending. Production approval still required.
+
 # CURRENT STATE — Calendar visual accepted; production update approval pending
 Owner accepted latest stacked timetable preview dpl_ExdEXVMcjtm1WfCWsxt6osa4YbkJ, exact SHA 50025b9ad5f43d078830cacc06a34b8cb41912a9, independently READY. Resume launch-first sequence. Prior production smoke and cleanup credited. Expansion full-day closure switching and multi-court visual/functional acceptance remain deferred until before expansion activation. Next explicit production update approval with maintenance retained, verify official domain and changed calendar, then separate public reopening approval. No production change authorized by visual acceptance.
 
