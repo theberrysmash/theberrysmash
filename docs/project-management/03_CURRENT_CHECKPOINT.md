@@ -1,5 +1,8 @@
 # CURRENT STATE — Production smoke accepted; public reopening approval pending
 
+## 2026-12-20 — Timetable visual refinement
+Owner reviewed stacked preview and requested full-width centered court heading and vertical separators. Commit 50025b9ad5f43d078830cacc06a34b8cb41912a9 removes inset button styling and subtitle, retains court selection handler, adds time/action and period borders. Preview dpl_ExdEXVMcjtm1WfCWsxt6osa4YbkJ https://courtflow-q1b46zss2-iseany.vercel.app. Visual acceptance pending; no DB or production change. Prior expansion closure limitation remains recorded.
+
 ## 2026-12-20 — Approved stacked court timetable
 Owner superseded compact vertical columns with one timetable per enabled court, centered title, Morning (<11), Afternoon (11–17), Evening (17 onward), time range beside existing availability button. Commits 4baac65701ed92bd4cd9d8c58c894151f9554d19 and 742fe9b7d747859a44ee5645600332d07ad94f98. Existing selected-court availability and checkout guards retained; other courts show Check availability until selected. Existing full-day closure behavior retained (switching from closed court requires follow-up if expansion enabled). Preview dpl_FTKJhPVfdgKYLkgqP8iXzUhfk1G1 https://courtflow-ls12s28k9-iseany.vercel.app. Build/visual acceptance pending. No DB changes or production promotion. Next verify build, owner visual review and release approval.
 
