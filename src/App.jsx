@@ -3257,7 +3257,7 @@ function HomeView({ customerCourts, selectedCourtName, chooseCustomerCourt, maxB
     <div>
     <section className="berry-booking">
     <header className="berry-booking-heading berry-court-intro"><svg className="berry-intro-lines" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 8H592V152H8Z"/><path pathLength="1" d="M300 8V152M210 8V152M390 8V152M8 80H210M390 80H592"/></svg><div className="berry-court-intro-copy"><span className="berry-kicker">THE BERRY SMASH / RESERVATIONS</span><h2>Make time for play.</h2><p>Choose your date and reserve up to three hourly slots.</p></div></header>
-    <div className="berry-booking-layout"><div className="berry-booking-panel">
+    <div className="berry-booking-layout"><div className="berry-booking-panel" style={{justifySelf:"start",width:"100%",maxWidth:Math.max(1,visibleCourts.length)*130+190+48+2,boxSizing:"border-box"}}>
     <h3>Choose your date</h3>
       <div className="cf-card berry-date-control" style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", background: "#fff", border: `1px solid ${COLORS.border}`, padding: "10px 14px", marginBottom: 4 }}>
         <button className="cf-btn" disabled={isToday} onClick={() => setSelectedDate(addDays(selectedDate, -1))} style={{ background: "none", padding: 6, opacity: isToday ? 0.3 : 1 }} aria-label="Previous day">
@@ -3341,7 +3341,7 @@ function HomeView({ customerCourts, selectedCourtName, chooseCustomerCourt, maxB
       {!bookingRestricted&&!availabilityReady&&<p role="status" className="berry-availability-notice">{availabilityFailed?"Unable to confirm availability. Retrying automatically.":"Checking availability…"}</p>}
       {bookingRestricted&&<div role="status" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:12,padding:"20px 16px",margin:"16px 0 20px",borderRadius:10,background:"#f0f3f2",color:COLORS.onyx,textAlign:"center"}}><Lock size={17}/><div><strong style={{fontSize:14}}>{restrictionLabel}</strong><div style={{fontSize:12,marginTop:6,color:COLORS.muted}}>View your account for details.</div></div></div>}
       {visibleCourts.length===0?<p role="status" className="berry-availability-notice">No courts are currently available.</p>:<div className="berry-matrix-scroll" style={bookingRestricted?{filter:"grayscale(1)",opacity:0.55}:undefined} tabIndex={0} aria-label="Court availability timetable">
-        <table className="berry-matrix" style={{minWidth: visibleCourts.length <= 1 ? 0 : 190 + visibleCourts.length * 130}}>
+        <table className="berry-matrix" style={{width:190 + visibleCourts.length * 130,minWidth:190 + visibleCourts.length * 130}}>
           <colgroup><col className="berry-time-col"/>{visibleCourts.map(c => <col key={c.id} className="berry-court-col"/>)}</colgroup>
           <thead><tr><th scope="col">Time</th>{visibleCourts.map(c => {const enabled=customerCourts.some(r=>r.name===c.name&&r.booking_enabled===true);return <th scope="col" key={c.id} className={!enabled?"berry-court-teaser":undefined}>{enabled?<button type="button" className="cf-btn" aria-pressed={selectedCourtName===c.name} disabled={slotEditingLocked||bookingRestricted} onClick={()=>chooseCustomerCourt(c.name)}>{c.name}</button>:c.name}<small>{enabled?(selectedCourtName===c.name?"Selected court":"Select court"):"Coming soon"}</small></th>})}</tr></thead>
           {Object.entries(bySection).map(([section, slots]) => <tbody key={section}>
