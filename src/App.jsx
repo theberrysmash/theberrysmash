@@ -2509,6 +2509,10 @@ function CustomerApp() {
             </div>
           </section>
 
+          <section aria-label="Private space rental inquiries" style={{maxWidth:1100,margin:"0 auto",padding:"20px 32px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,flexWrap:"wrap",borderTop:"1px solid "+COLORS.border}}>
+            <div><strong style={{color:COLORS.onyx}}>Need a space for your next event?</strong><p style={{margin:"5px 0 0",fontSize:13,color:COLORS.muted}}>Private space rental available beside our court.</p></div>
+            <div style={{fontSize:13,display:"flex",gap:12,flexWrap:"wrap"}}><a style={{color:COLORS.pine}} href="tel:09683312438">09683312438</a><a style={{color:COLORS.pine}} href="mailto:theberrysmash@gmail.com">theberrysmash@gmail.com</a></div>
+          </section>
           <footer style={{ textAlign: "center", padding: "20px 32px", fontSize: 12.5, color: COLORS.muted }}>
             © 2026 The Berry Smash • All rights reserved.
           </footer>
