@@ -1,4 +1,7 @@
 # Change log
+
+## 2026-12-20 — Customer calendar visibility
+Owner superseded the frosted-glass proposal: disabled courts must be omitted entirely from customer timetable columns; glass deferred. Commit `5f512ce7cde07e6cfb07ae9aa108887971e1499c` filters headers, cells and colgroup by booking_enabled, adjusts section span and minimum width, and handles zero enabled courts. Source readback checked; build and browser acceptance pending. No database changes or production promotion authorized. Next: verify preview and owner visual acceptance before production update; reopening remains separately gated.
 ## 2026-12-11 — Governance baseline
 Establish six living project management documents on feature/admin-studio. No application or database changes authorized in this setup. Previous implementation history remains in Git; historical verification claims require review against evidence. CP-001 records the interrupted Paddle Rentals work. Record future task IDs, files, migrations, commits, deployment and verification results here. Documentation-only commits may trigger preview builds.
 
