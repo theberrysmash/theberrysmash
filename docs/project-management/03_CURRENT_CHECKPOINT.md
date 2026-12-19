@@ -1,3 +1,6 @@
+# CURRENT STATE — Footer visibility correction
+Owner screenshot on consolidated preview showed missing rental notice. Existing sticky Blog z-index 6 covered standalone unlayered notice; footer z-index 7 visible. Moved notice into existing footer stacking context, preserved approved direct contact icons, commit 8328a0f68c688f972eaeea0784a5cadedc4a52c9. Corrected preview dpl_4UVA4JmFT5nNdBmHzj92z5Fw6wo6 https://courtflow-30a8qpmbm-iseany.vercel.app. Build and rendered acceptance pending; no production or database change. Prior preview superseded for footer acceptance.
+
 # CURRENT STATE — 2026-12-20 consolidated UI preview
 Exact source blob 0d655ea4c640a7d8e965ac72e617fb1adb02d2ca verified contains AdminScheduleGroups and direct Phone/Mail links. No automatic deployment found; one preview dpl_75bNfB7iMAQJNZGBHo3SRVorKJX6 created for 92b68e45d6ca594a529456337288569f34d74168 at https://courtflow-ingnofrra-iseany.vercel.app, BUILDING at initial check. Next verify READY/build logs and owner visual acceptance of both changes, then explicit production approval. Production remains unchanged; owner controls Court1 reopening. No DB changes.
 
