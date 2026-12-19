@@ -1,3 +1,6 @@
+# CURRENT STATE — 2026-12-20 consolidated UI preview
+Exact source blob 0d655ea4c640a7d8e965ac72e617fb1adb02d2ca verified contains AdminScheduleGroups and direct Phone/Mail links. No automatic deployment found; one preview dpl_75bNfB7iMAQJNZGBHo3SRVorKJX6 created for 92b68e45d6ca594a529456337288569f34d74168 at https://courtflow-ingnofrra-iseany.vercel.app, BUILDING at initial check. Next verify READY/build logs and owner visual acceptance of both changes, then explicit production approval. Production remains unchanged; owner controls Court1 reopening. No DB changes.
+
 # 2026-12-20 — Rental notice contact refinement
 Owner selected two direct phone/email icons, superseding visible contacts and proposed popup. Commit 92b68e45d6ca594a529456337288569f34d74168. Existing verified GCash phone opens dialer, business email opens prefilled inquiry; accessible labels and 44px targets. Static contact number must be maintained if changed. No SMS menu or popup, no database change. Consolidated preview/build and owner visual acceptance pending with admin calendar; no production promotion or reopening.
 
