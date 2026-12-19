@@ -3112,7 +3112,7 @@ function CustomerEventsPage({userId,onLogin,profile,balanceReady,reloadProfile,r
       {notice&&<p role="status" style={{...panel,background:COLORS.pineLight}}>{notice}</p>}
       {error&&!selected&&<p role="alert" style={{...panel,color:COLORS.danger}}>{error}</p>}
       {state!=="ready"?<div style={panel}><p role="status">{state==="error"?"Events unavailable.":"Loading events…"}</p><button className="cf-btn" style={secondary} onClick={load}>Refresh</button></div>:
-      catalog.length===0?<div style={{...panel,textAlign:"center",color:COLORS.muted}}>No events announced yet.</div>:
+      catalog.length===0?<div style={{textAlign:"center",color:COLORS.muted,padding:"24px 0"}}>No upcoming events.</div>:
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,280px),1fr))",gap:16}}>
         {catalog.map(event=>{
           const reg=latestRegistration(event.id),regState=effectiveEventRegistrationState(reg,clock),locked=event.locked&&!hasValidInvite(event);
