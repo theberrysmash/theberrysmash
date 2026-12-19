@@ -1,5 +1,8 @@
 # CURRENT STATE — Production smoke accepted; public reopening approval pending
 
+## 2026-12-20 — Approved stacked court timetable
+Owner superseded compact vertical columns with one timetable per enabled court, centered title, Morning (<11), Afternoon (11–17), Evening (17 onward), time range beside existing availability button. Commits 4baac65701ed92bd4cd9d8c58c894151f9554d19 and 742fe9b7d747859a44ee5645600332d07ad94f98. Existing selected-court availability and checkout guards retained; other courts show Check availability until selected. Existing full-day closure behavior retained (switching from closed court requires follow-up if expansion enabled). Preview dpl_FTKJhPVfdgKYLkgqP8iXzUhfk1G1 https://courtflow-ls12s28k9-iseany.vercel.app. Build/visual acceptance pending. No DB changes or production promotion. Next verify build, owner visual review and release approval.
+
 ## 2026-12-20 — Fixed-width calendar refinement
 Owner approved compact calendar panel with no excess white area, fixed court widths and unchanged reservation grid position. Implemented in `93e6d8f9591a79eb1743a0c6009b25c4bf1abe1a`, source readback verified. Previous visibility preview READY and owner accepted visibility but requested sizing refinement. New preview `dpl_4WKbEMmNptLAi9rNTUTRs4abwfTG` https://courtflow-29p9x0to8-iseany.vercel.app created manually because no automatic deployment appeared. Build and visual acceptance pending; no database or production change. Next verify preview and owner acceptance, then seek production approval.
 
