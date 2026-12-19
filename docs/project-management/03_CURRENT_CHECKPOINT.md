@@ -1,3 +1,6 @@
+# 2026-12-20 — Consolidated production release READY
+Official domain theberrysmash.com independently resolves dpl_GL2fRNZyMUip3KocsXruxjDCmjLu READY exact SHA 5c4c1e7c76c724486ab1f2096ed4afb04a066ef0; aliases apex and www. Rollback dpl_DN7Sno4MtRB3XxgN1pxE8RqyqewF. Admin grouped calendar and rental inquiry notice released with approval; no database changes, Court1 opening reserved to owners. Browser contact handler and post-release visual checks outstanding. Next Vercel client account phone verification/ownership transfer, no transfer or billing change yet.
+
 # CURRENT STATE — Approved consolidated production release
 Owner approved release. Preview exact SHA 5c4c1e7c76c724486ab1f2096ed4afb04a066ef0 READY; live preflight Court1 maintenance_booking enabled, Courts2–5 disabled. Production deployment dpl_GL2fRNZyMUip3KocsXruxjDCmjLu initiated, BUILDING; official domain still previous dpl_DN7Sno4MtRB3XxgN1pxE8RqyqewF (rollback target). Next verify READY, official domain exact SHA and smoke checks; then resume Vercel ownership transfer, client admins and turnover. No DB changes or reopening. Browser contact launch not independently verified; desktop phone handler and Gmail sign-in required.
 
