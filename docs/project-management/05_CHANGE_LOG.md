@@ -984,3 +984,7 @@ Applied approved Court 1 daily rates and enabled rate editing on all five courts
 
 ### 2026-12-19 — Conversion correction
 Activated historical slot rental-only conversion correction (53675e3; recovery 93f33fc). Rollback functional fixture passed mixed rates, fee exclusion and duplicate rejection. Existing test wallet 650 unchanged; browser retest pending.
+
+
+### Court activation release — Dec 20
+Rollback-only admin enable/disable Court 2 and nonadmin rejection passed. Booking-path validator checks reconciled; existing UI switches unlocked with busy/readback guards in 6b64def. Staged activation release applied with guarded court-state preflight; initial SQL syntax error corrected before successful transaction. Readback confirms guard released, Court 1 enabled maintenance_booking, Courts 2–5 disabled. No court data changed. UI preview deployment and rendered toggle acceptance pending; no production promotion. Next launch-critical security and cleanup gates.
