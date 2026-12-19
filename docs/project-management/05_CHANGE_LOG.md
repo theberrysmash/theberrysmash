@@ -1,5 +1,8 @@
 # Change log
 
+## 2026-12-20 — Fixed-width calendar refinement
+Owner approved compact calendar panel with no excess white area, fixed court widths and unchanged reservation grid position. Implemented in `93e6d8f9591a79eb1743a0c6009b25c4bf1abe1a`, source readback verified. Previous visibility preview READY and owner accepted visibility but requested sizing refinement. New preview `dpl_4WKbEMmNptLAi9rNTUTRs4abwfTG` https://courtflow-29p9x0to8-iseany.vercel.app created manually because no automatic deployment appeared. Build and visual acceptance pending; no database or production change. Next verify preview and owner acceptance, then seek production approval.
+
 ## 2026-12-20 — Customer calendar visibility
 Owner superseded the frosted-glass proposal: disabled courts must be omitted entirely from customer timetable columns; glass deferred. Commit `5f512ce7cde07e6cfb07ae9aa108887971e1499c` filters headers, cells and colgroup by booking_enabled, adjusts section span and minimum width, and handles zero enabled courts. Source readback checked; build and browser acceptance pending. No database changes or production promotion authorized. Next: verify preview and owner visual acceptance before production update; reopening remains separately gated.
 ## 2026-12-11 — Governance baseline
