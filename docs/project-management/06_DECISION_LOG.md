@@ -489,3 +489,6 @@ Owner explicitly confirmed manual GCash transaction reference remains mandatory;
 
 ### 2026-12-19 — Conversion correction
 Owner approved conversion credit equal to historical slot rental price, excluding processing fees. Preserve prior completed records, 12-hour rule and duplicate protection.
+
+### 2026-12-20 — Owner launch-first decision
+Owner explicitly deferred noncritical UI/UX acceptance and expanded notification functionality until after launch. Retain committed single-bell correction 4fc2d9ce; expanded activity SQL was rollback-tested only, not activated. Do not continue notification development before launch. Active priority: reconcile only launch-critical gates, then fresh backup, scoped test cleanup, explicit production promotion approval, production verification and separate reopening approval, turnover. Critical usability/security defects remain release blockers; visual polish deferred, not accepted as passed. Preserve maintenance and disabled expansion courts. No production changes authorized by this sequencing decision.
