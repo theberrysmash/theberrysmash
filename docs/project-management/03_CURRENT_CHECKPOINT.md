@@ -1189,3 +1189,7 @@ Operator converted moved slot f0475649-05f6-4cbb-a5a1-2c2e3062b7ba; live status 
 
 ### Walk-in Admin View correction
 Operator reported all dates unavailable. Owner approved targeted admin-only correction. App.jsx 672b763 allows maintenance_booking in walkInChoices. Backend 60955c3 calls existing five-argument validator with true only after existing administrator check; recovery d33b34a. Rollback mixed 450 and nonadmin rejection passed. Exact backend applied and readback active; maintenance unchanged. Vercel latest still 6837c70, no automatic deployment observed. Next consolidated preview and rendered walk-in acceptance; no production promotion.
+
+
+### Integrated QA — walk-in acceptance
+Preview dpl_Dxb71drbStqsRc7cB7tzsq9iN6EC READY at 3d112587; operator saved walk-in in Admin View. Live booking 572d8ef2-285c-4b47-89c7-a21352292fc8 cash paid 450, Dec 21 14:00 booked 200 and 15:00 booked 250. Rendered walk-in acceptance passed; test-only cleanup candidate. Next customer availability cross-check, then remaining activation/security gates. No production promotion.
