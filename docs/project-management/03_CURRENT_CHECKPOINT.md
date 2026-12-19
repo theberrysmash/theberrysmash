@@ -1203,3 +1203,6 @@ Operator confirmed customer preview Dec 21 14:00 and 15:00 unavailable after adm
 
 ### Court activation release — Dec 20
 Rollback-only admin enable/disable Court 2 and nonadmin rejection passed. Booking-path validator checks reconciled; existing UI switches unlocked with busy/readback guards in 6b64def. Staged activation release applied with guarded court-state preflight; initial SQL syntax error corrected before successful transaction. Readback confirms guard released, Court 1 enabled maintenance_booking, Courts 2–5 disabled. No court data changed. UI preview deployment and rendered toggle acceptance pending; no production promotion. Next launch-critical security and cleanup gates.
+
+### 2026-12-20 — Notification consolidation / Phase 4
+Owner-approved single header bell correction committed 4fc2d9ce45b3e51794ca9305abda0d863b5b0c20 in src/App.jsx. Removed duplicate account bell, header uses existing own-user activity RPC with owner-tagged state and stale-request guard. Existing account history preserved. Build/browser acceptance pending; existing RPC lacks complete booking/wallet/refund activity, next task extend own-user feed with verified schema and privacy tests. No manual deployment or database change. Final cleanup paused until visual acceptance. No production promotion.
