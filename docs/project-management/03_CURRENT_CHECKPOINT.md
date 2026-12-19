@@ -1169,3 +1169,7 @@ CI #41 run 50382504284 passed both jobs including exact atomic package on fresh 
 
 ## 2026-12-19 — Integrated preview acceptance
 - Preview 6837c70: operator confirmed calendar configuration, editable pricing persistence, restored PHP200/250 (DB readback), mixed-hour PHP650 customer quote, GCash checkout controls, proof submission and payment verification. Test-only payment b656782d-f106-4b21-b2bf-abe040179866 explicitly confirmed no money transferred; booking 9782f0ef-6fa6-419c-a11e-74c1bb339dc3 confirmed; DB verified three booked slots 13/14/15 at PHP200/200/250 and confirmed holds. Operator confirmed customer history, calendar unavailability and confirmation email. Preserve IDs for authorized final test cleanup. No production promotion. Next review remaining Phase 5 acceptance gates; do not repeat this journey absent regression. Activation gate remains separate.
+
+
+### 2026-12-19 — Conversion correction
+Mixed-rate conversion defect found in operator test: 216.67/216.66/216.67 instead of 200/200/250; all converted, wallet 650 correct. Owner approved rental-only credit excluding fees. Staged fix 53675e3, recovery 93f33fc. Actual rollback fixture paid 660, rental 650, converted highest price first, each exact historical credit and duplicate rejected; total 650. Applied exact staged definition with partial-conversion guard; live readback active, anon/authenticated execute false, wallet unchanged. Browser retest and cutoff/ownership regression pending; next balance checkout using existing test wallet. No frontend deployment.
