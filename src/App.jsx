@@ -3257,7 +3257,7 @@ function HomeView({ customerCourts, selectedCourtName, chooseCustomerCourt, maxB
     <div>
     <section className="berry-booking">
     <header className="berry-booking-heading berry-court-intro"><svg className="berry-intro-lines" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 8H592V152H8Z"/><path pathLength="1" d="M300 8V152M210 8V152M390 8V152M8 80H210M390 80H592"/></svg><div className="berry-court-intro-copy"><span className="berry-kicker">THE BERRY SMASH / RESERVATIONS</span><h2>Make time for play.</h2><p>Choose your date and reserve up to three hourly slots.</p></div></header>
-    <div className="berry-booking-layout"><div className="berry-booking-panel" style={{justifySelf:"start",width:"100%",maxWidth:Math.max(1,visibleCourts.length)*130+190+48+2,boxSizing:"border-box"}}>
+    <div className="berry-booking-layout"><div className="berry-booking-panel">
     <h3>Choose your date</h3>
       <div className="cf-card berry-date-control" style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", background: "#fff", border: `1px solid ${COLORS.border}`, padding: "10px 14px", marginBottom: 4 }}>
         <button className="cf-btn" disabled={isToday} onClick={() => setSelectedDate(addDays(selectedDate, -1))} style={{ background: "none", padding: 6, opacity: isToday ? 0.3 : 1 }} aria-label="Previous day">
@@ -3340,21 +3340,24 @@ function HomeView({ customerCourts, selectedCourtName, chooseCustomerCourt, maxB
 
       {!bookingRestricted&&!availabilityReady&&<p role="status" className="berry-availability-notice">{availabilityFailed?"Unable to confirm availability. Retrying automatically.":"Checking availability…"}</p>}
       {bookingRestricted&&<div role="status" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:12,padding:"20px 16px",margin:"16px 0 20px",borderRadius:10,background:"#f0f3f2",color:COLORS.onyx,textAlign:"center"}}><Lock size={17}/><div><strong style={{fontSize:14}}>{restrictionLabel}</strong><div style={{fontSize:12,marginTop:6,color:COLORS.muted}}>View your account for details.</div></div></div>}
-      {visibleCourts.length===0?<p role="status" className="berry-availability-notice">No courts are currently available.</p>:<div className="berry-matrix-scroll" style={bookingRestricted?{filter:"grayscale(1)",opacity:0.55}:undefined} tabIndex={0} aria-label="Court availability timetable">
-        <table className="berry-matrix" style={{width:190 + visibleCourts.length * 130,minWidth:190 + visibleCourts.length * 130}}>
-          <colgroup><col className="berry-time-col"/>{visibleCourts.map(c => <col key={c.id} className="berry-court-col"/>)}</colgroup>
-          <thead><tr><th scope="col">Time</th>{visibleCourts.map(c => {const enabled=customerCourts.some(r=>r.name===c.name&&r.booking_enabled===true);return <th scope="col" key={c.id} className={!enabled?"berry-court-teaser":undefined}>{enabled?<button type="button" className="cf-btn" aria-pressed={selectedCourtName===c.name} disabled={slotEditingLocked||bookingRestricted} onClick={()=>chooseCustomerCourt(c.name)}>{c.name}</button>:c.name}<small>{enabled?(selectedCourtName===c.name?"Selected court":"Select court"):"Coming soon"}</small></th>})}</tr></thead>
-          {Object.entries(bySection).map(([section, slots]) => <tbody key={section}>
-            <tr className="berry-matrix-section"><th colSpan={visibleCourts.length+1}>{section}</th></tr>
-            {slots.map(slot => {
-              const status = cellStatus(slot);
-              return <tr key={slot.id}><th scope="row">{slot.label}</th>
-                {visibleCourts.map(c => <td key={c.id} className={c.name!==selectedCourtName ? "berry-inactive" : ""}>{c.name===selectedCourtName&&courtSettings.booking_enabled===true ? <button type="button" className="berry-matrix-slot" data-status={status} disabled={slotEditingLocked||bookingRestricted||(status !== "available" && status !== "selected")} aria-pressed={status === "selected"} aria-label={c.name + " " + slot.label + " " + (dayClosure?.hourReasons?.[slot.hour]||STATUS[status].label)} onClick={() => toggleSlot(slot)}>{status === "selected" ? <Check size={13}/> : status === "available" ? <Plus size={13}/> : null}{dayClosure?.partialHours?.has(slot.hour)?(dayClosure.hourReasons?.[slot.hour]||"Closed"):STATUS[status].label}</button> : <span aria-label={customerCourts.some(r=>r.name===c.name&&r.booking_enabled===true)?"Select court to view availability":"Coming soon"}>—</span>}</td>)}
-              </tr>;
-            })}
-          </tbody>)}
-        </table>
-      </div>}
+      {visibleCourts.length===0?<p role="status" className="berry-availability-notice">No courts are currently available.</p>:visibleCourts.map(c=>{
+        const active=c.name===selectedCourtName;
+        const config=customerCourts.find(r=>r.name===c.name);
+        const slots=active?Object.values(bySection).flat():validCourtHours(config?.hours_start?.slice(0,5),config?.hours_end?.slice(0,5))?generateSlots(openingHour(config.hours_start),Number(config.hours_end.slice(0,2))):[];
+        const periods=["Morning","Afternoon","Evening"].map(section=>slots.filter(slot=>slot.section===section));
+        const rowCount=Math.max(...periods.map(p=>p.length));
+        return <div key={c.id} className="berry-matrix-scroll" tabIndex={0} aria-label={c.name+" availability timetable"}>
+          <table className="berry-matrix" style={{width:"100%",minWidth:780}}>
+            <colgroup>{periods.map((_,i)=><React.Fragment key={i}><col style={{width:"19.8%"}}/><col style={{width:"13.53%"}}/></React.Fragment>)}</colgroup>
+            <thead><tr><th colSpan={6} style={{textAlign:"center",position:"static"}}><button type="button" className="cf-btn" aria-pressed={active} disabled={slotEditingLocked||bookingRestricted} onClick={()=>chooseCustomerCourt(c.name)}>{c.name}</button><small>{active?"Selected court":"Select court to check availability"}</small></th></tr></thead>
+            <tbody><tr className="berry-matrix-section">{["Morning","Afternoon","Evening"].map(section=><th key={section} colSpan={2} scope="colgroup" style={{textAlign:"left",position:"static"}}>{section}</th>)}</tr>
+            {Array.from({length:rowCount},(_,i)=><tr key={i}>{periods.map((period,j)=>{
+              const slot=period[i];const status=slot&&active?cellStatus(slot):"unavailable";
+              return <React.Fragment key={j}><th scope="row" style={{position:"static",textAlign:"left",whiteSpace:"nowrap",fontWeight:500}}>{slot?.label||""}</th><td>{slot&&(active?<button type="button" className="berry-matrix-slot" data-status={status} disabled={slotEditingLocked||bookingRestricted||(status !== "available" && status !== "selected")} aria-pressed={status === "selected"} aria-label={c.name + " " + slot.label + " " + (dayClosure?.hourReasons?.[slot.hour]||STATUS[status].label)} onClick={() => toggleSlot(slot)}>{status === "selected" ? <Check size={13}/> : status === "available" ? <Plus size={13}/> : null}{dayClosure?.partialHours?.has(slot.hour)?(dayClosure.hourReasons?.[slot.hour]||"Closed"):STATUS[status].label}</button>:<button type="button" className="berry-matrix-slot" disabled={slotEditingLocked||bookingRestricted} onClick={()=>chooseCustomerCourt(c.name)}>Check availability</button>)}</td></React.Fragment>;
+            })}</tr>)}</tbody>
+          </table>
+        </div>;
+      })}
       {customerCourts.filter(r=>r.booking_enabled===true).length<=1&&<div className="berry-future"><Lock size={15}/> Additional courts are reserved for future expansion.</div>}</>}
     </div>
     {!dayClosure?.fullDay&&<aside className="berry-summary">
