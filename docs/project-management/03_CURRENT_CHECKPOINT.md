@@ -1,3 +1,6 @@
+# CURRENT STATE — Prelaunch cleanup preparation
+2026-12-20: Operator screenshot confirms successful custom-format pg_dump TBS_PreLaunch_20261220_041118.dump, 2494272 bytes, 1196 TOC entries, pg_restore catalog readable. Full restore and protected second copy not verified; storage bytes and external secrets not covered. Latest read-only preflight: Court1 maintenance_booking enabled, 05–23, 200/250 rates, Courts2–5 disabled; no pending manual payments or active holds, 3 bookings, 8 slots, 9 ledger entries, PHP1250 aggregate wallet, zero incomplete event refund requests. Wallet differs from earlier PHP450 snapshot; classify and reconcile before deletion. Next exact scoped cleanup manifest and rollback rehearsal, then explicit destructive approval. UI polish and expanded notifications deferred. No production change.
+
 # CURRENT STATE — Launch-first priority (2026-12-20)
 
 ### 2026-12-20 — Owner launch-first decision
