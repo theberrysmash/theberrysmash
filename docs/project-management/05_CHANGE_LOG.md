@@ -1,3 +1,6 @@
+# 2026-12-20 — Private space inquiry notice
+Owner approved option 3 above homepage footer with current configured GCash phone and verified business Gmail as public inquiry contacts. Commit 80d3e9c52208b88e9e4f03ce0859e988545fa181, static contact links (update if number changes), no payment or rental booking functionality. Batch with admin schedule grouping. Build/visual acceptance pending; production approval required; owners control reopening.
+
 # 2026-12-20 — Admin schedule grouping; owner-controlled opening
 Owner accepted production customer calendar and Events correction and explicitly reserved Court1 opening for owners. Retain maintenance_booking; do not reopen. Owner selected admin layout option 1: Morning/Afternoon/Evening groups in both dashboard and bookings calendar. Commit cba90f17107ce2eb80f46419dc43228b0f530e4c shares grouping component, preserves existing status colors and handlers; six columns with horizontal overflow for narrow screens. Preview dpl_BLsKZCEsjWJPmkEcEXtHY8AbNpCC https://courtflow-c2oqkjrnn-iseany.vercel.app. Build/visual acceptance pending, no DB or production change. Next verify preview, owner acceptance and explicit production approval, then turnover.
 
