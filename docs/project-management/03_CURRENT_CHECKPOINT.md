@@ -1,3 +1,6 @@
+# CURRENT STATE — Authorized production calendar/Events update
+Owner explicitly approved production deployment with maintenance retained. Preflight verified Court1 maintenance_booking enabled 05–23 PHP200/250; Courts2–5 disabled. Exact READY preview source 8b0894952f8591b8c869a2c1e18068f74f43b565 rebuilt for production dpl_DN7Sno4MtRB3XxgN1pxE8RqyqewF. Previous production dpl_8sqhe2QtdPjj5WeogtK7dRGZa5B8 rollback target. Next verify READY and domain, changed calendar/Events smoke, separate reopening approval. No database writes.
+
 # CURRENT STATE — Consolidated calendar and Events preview
 Exact source 8b0894952f8591b8c869a2c1e18068f74f43b565, preview dpl_12LM3a6eGDKPeJbdt16u7yo3zeV8 https://courtflow-ng8lbg3tj-iseany.vercel.app. Both approved changes verified in source. Build and final Events visual check pending. Next explicit production approval with maintenance retained; no reopening or DB change.
 
