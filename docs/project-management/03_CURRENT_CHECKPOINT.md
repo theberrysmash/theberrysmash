@@ -1,3 +1,6 @@
+# CURRENT STATE — Calendar visual accepted; production update approval pending
+Owner accepted latest stacked timetable preview dpl_ExdEXVMcjtm1WfCWsxt6osa4YbkJ, exact SHA 50025b9ad5f43d078830cacc06a34b8cb41912a9, independently READY. Resume launch-first sequence. Prior production smoke and cleanup credited. Expansion full-day closure switching and multi-court visual/functional acceptance remain deferred until before expansion activation. Next explicit production update approval with maintenance retained, verify official domain and changed calendar, then separate public reopening approval. No production change authorized by visual acceptance.
+
 # CURRENT STATE — Production smoke accepted; public reopening approval pending
 
 ## 2026-12-20 — Timetable visual refinement
