@@ -1,4 +1,7 @@
 # Future development backlog
+
+## 2026-12-20 — Customer calendar visibility
+Owner superseded the frosted-glass proposal: disabled courts must be omitted entirely from customer timetable columns; glass deferred. Commit `5f512ce7cde07e6cfb07ae9aa108887971e1499c` filters headers, cells and colgroup by booking_enabled, adjusts section span and minimum width, and handles zero enabled courts. Source readback checked; build and browser acceptance pending. No database changes or production promotion authorized. Next: verify preview and owner visual acceptance before production update; reopening remains separately gated.
 Feature freeze active. Record new ideas here without implementation. Review after turnover unless formal scope change approved.
 | ID | Item | Status |
 |---|---|---|
