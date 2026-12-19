@@ -1,3 +1,6 @@
+# CURRENT STATE — Consolidated calendar and Events preview
+Exact source 8b0894952f8591b8c869a2c1e18068f74f43b565, preview dpl_12LM3a6eGDKPeJbdt16u7yo3zeV8 https://courtflow-ng8lbg3tj-iseany.vercel.app. Both approved changes verified in source. Build and final Events visual check pending. Next explicit production approval with maintenance retained; no reopening or DB change.
+
 # 2026-12-20 — Events empty-state refinement
 Owner approved option 1 only: centered borderless No upcoming events. Existing heading, typography and other content unchanged. Commit c5da7fc404deb9b35037b67e3a2aff429637c2f4. No event activation or database changes. Batch with accepted calendar for next release; build and rendered verification pending. Production approval still required.
 
