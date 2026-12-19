@@ -1,4 +1,7 @@
 # CURRENT STATE — Production smoke accepted; public reopening approval pending
+
+## 2026-12-20 — Customer calendar visibility
+Owner superseded the frosted-glass proposal: disabled courts must be omitted entirely from customer timetable columns; glass deferred. Commit `5f512ce7cde07e6cfb07ae9aa108887971e1499c` filters headers, cells and colgroup by booking_enabled, adjusts section span and minimum width, and handles zero enabled courts. Source readback checked; build and browser acceptance pending. No database changes or production promotion authorized. Next: verify preview and owner visual acceptance before production update; reopening remains separately gated.
 2026-12-20 05:10 Manila: Owner confirmed all 12 production browser checks passed: homepage, customer login, calendar, maintenance restriction, single bell, admin login/dashboard, empty booking records, Court1 enabled/Courts2–5 disabled, hours 05–23, pricing PHP200/250, GCash identity/number/QR. Production HTTP root/admin 200; no error/fatal Vercel logs in checked 30-minute window (not client-side telemetry). Prior integrated financial tests credited; no new transactions. Next obtain separate explicit approval to change Court1 maintenance_booking to active, verify exact live configuration and public availability, then turnover. Reminder inbox, full concurrency/reconnect acceptance, protected backup second copy/full restore and turnover gates remain outstanding; no claim of exhaustive QA. No public reopening yet.
 
 # CURRENT STATE — Production READY; maintenance retained; smoke pending
