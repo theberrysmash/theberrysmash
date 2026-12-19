@@ -1,3 +1,6 @@
+# 2026-12-20 — Rental notice contact refinement
+Owner selected two direct phone/email icons, superseding visible contacts and proposed popup. Commit 92b68e45d6ca594a529456337288569f34d74168. Existing verified GCash phone opens dialer, business email opens prefilled inquiry; accessible labels and 44px targets. Static contact number must be maintained if changed. No SMS menu or popup, no database change. Consolidated preview/build and owner visual acceptance pending with admin calendar; no production promotion or reopening.
+
 # 2026-12-20 — Private space inquiry notice
 Owner approved option 3 above homepage footer with current configured GCash phone and verified business Gmail as public inquiry contacts. Commit 80d3e9c52208b88e9e4f03ce0859e988545fa181, static contact links (update if number changes), no payment or rental booking functionality. Batch with admin schedule grouping. Build/visual acceptance pending; production approval required; owners control reopening.
 
