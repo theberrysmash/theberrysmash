@@ -2,7 +2,7 @@ import CourtPricingEditor from "./CourtPricingEditor.jsx";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Fragment, useState, useEffect, useMemo, useRef } from "react";
 import {
-  Clock, Lock, Check, X, ChevronLeft, ChevronRight, ChevronDown, CreditCard, Calendar,
+  Phone, Mail, Clock, Lock, Check, X, ChevronLeft, ChevronRight, ChevronDown, CreditCard, Calendar,
   LayoutDashboard, ListChecks, Settings, Plus, Eye, EyeOff, Trash2, Users, Camera, MessageSquare, Paperclip, Bell, WalletCards, Activity, CircleDollarSign,
 } from "lucide-react";
 import { supabase, supabaseAdmin } from "./supabaseClient";
@@ -2511,7 +2511,7 @@ function CustomerApp() {
 
           <section aria-label="Private space rental inquiries" style={{maxWidth:1100,margin:"0 auto",padding:"20px 32px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,flexWrap:"wrap",borderTop:"1px solid "+COLORS.border}}>
             <div><strong style={{color:COLORS.onyx}}>Need a space for your next event?</strong><p style={{margin:"5px 0 0",fontSize:13,color:COLORS.muted}}>Private space rental available beside our court.</p></div>
-            <div style={{fontSize:13,display:"flex",gap:12,flexWrap:"wrap"}}><a style={{color:COLORS.pine}} href="tel:09683312438">09683312438</a><a style={{color:COLORS.pine}} href="mailto:theberrysmash@gmail.com">theberrysmash@gmail.com</a></div>
+            <div style={{display:"flex",gap:12,alignItems:"center"}}><a aria-label="Call us about private space rental" title="Call us" style={{color:COLORS.pine,display:"inline-flex",alignItems:"center",justifyContent:"center",minWidth:44,minHeight:44}} href="tel:09683312438"><Phone size={22} aria-hidden="true"/></a><a aria-label="Email us about private space rental" title="Send an email" style={{color:COLORS.pine,display:"inline-flex",alignItems:"center",justifyContent:"center",minWidth:44,minHeight:44}} href="mailto:theberrysmash@gmail.com?subject=Private%20space%20rental%20inquiry&body=Hi!%20I'd%20like%20to%20inquire%20about%20the%20private%20rental%20space%20beside%20The%20Berry%20Smash%20pickleball%20court.%20May%20I%20know%20the%20rates%20and%20availability%3F"><Mail size={22} aria-hidden="true"/></a></div>
           </section>
           <footer style={{ textAlign: "center", padding: "20px 32px", fontSize: 12.5, color: COLORS.muted }}>
             © 2026 The Berry Smash • All rights reserved.
