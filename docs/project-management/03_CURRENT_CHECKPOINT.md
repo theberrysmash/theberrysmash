@@ -1193,3 +1193,6 @@ Operator reported all dates unavailable. Owner approved targeted admin-only corr
 
 ### Integrated QA — walk-in acceptance
 Preview dpl_Dxb71drbStqsRc7cB7tzsq9iN6EC READY at 3d112587; operator saved walk-in in Admin View. Live booking 572d8ef2-285c-4b47-89c7-a21352292fc8 cash paid 450, Dec 21 14:00 booked 200 and 15:00 booked 250. Rendered walk-in acceptance passed; test-only cleanup candidate. Next customer availability cross-check, then remaining activation/security gates. No production promotion.
+
+
+Operator confirmed customer preview Dec 21 14:00 and 15:00 unavailable after admin walk-in. Rendered cross-view availability passed; not a concurrent race test. Next court activation release gate and remaining security QA. Preserve expansion courts disabled and maintenance.
