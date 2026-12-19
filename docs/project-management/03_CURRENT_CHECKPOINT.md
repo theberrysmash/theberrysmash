@@ -11,6 +11,8 @@ This section supersedes older next-action instructions below, not their evidence
 
 - Release compatibility reconciliation: live manual checkout v18 and legacy/paused checkout v26/v22 match repository entrypoints exactly. Balance v24 differs only in entrypoint amount validation (staged upper bound and two-decimal validation); include staged update in coordinated release, no redeployment of matching functions. Recovery file located at supabase/staged/calendar-pre-release-function-recovery.sql (not calendar-pre-release-recovery.sql); historical definitions are not a certified restore. Current Court 1 maintenance and flat PHP300, expansion disabled, pricing release still staged. Next prepare consolidated preview and coordinated settings; no fresh-schema reinstall, no production promotion. Activation UI remains intentionally locked until compatible release.
 
+- Consolidated preview READY dpl_GSkMzgfW5oiYuZAw2G9snqNq85Xk, https://courtflow-g5dmc25gj-iseany.vercel.app, exact 6837c70, preview only. Balance Edge v25 deployed with unchanged shared authorization and JWT configuration, exact entrypoint readback matched. Real-schema pricing settings rehearsal succeeded in rollback-only transaction; Court 1 200/250, expansion disabled, maintenance preserved; permanent activation not yet performed. Next verify production compatibility before permanent settings, then integrated acceptance. No production promotion or public reopening.
+
 ---
 
 ## Historical checkpoint entries (retain for evidence)
