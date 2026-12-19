@@ -13,6 +13,8 @@ This section supersedes older next-action instructions below, not their evidence
 
 - Consolidated preview READY dpl_GSkMzgfW5oiYuZAw2G9snqNq85Xk, https://courtflow-g5dmc25gj-iseany.vercel.app, exact 6837c70, preview only. Balance Edge v25 deployed with unchanged shared authorization and JWT configuration, exact entrypoint readback matched. Real-schema pricing settings rehearsal succeeded in rollback-only transaction; Court 1 200/250, expansion disabled, maintenance preserved; permanent activation not yet performed. Next verify production compatibility before permanent settings, then integrated acceptance. No production promotion or public reopening.
 
+- Pricing configuration COMPLETE: owner approved activation during maintenance; guarded transaction applied daily periods 05–15 PHP200 and 15–23 PHP250, rate editing enabled all five courts. Readback verified Court 1 maintenance_booking and Courts 2–5 disabled. Initial SQL syntax error corrected before successful transaction; no historical payment updates. Old production frontend incompatible with variable pricing; use consolidated preview for testing, retain maintenance until production approval. Next integrated preview acceptance, not pricing redevelopment. Activation switch gate remains separate.
+
 ---
 
 ## Historical checkpoint entries (retain for evidence)
