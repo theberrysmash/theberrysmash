@@ -1177,3 +1177,7 @@ Mixed-rate conversion defect found in operator test: 216.67/216.66/216.67 instea
 
 ### Integrated QA — balance checkout and partial conversion
 Operator completed preview balance checkout and conversion. Live readback booking b37bf8e0-2377-49cc-8659-503103194676 paid by balance 650; Dec 23 13:00 and 14:00 booked at 200 each; 15:00 converted at 250; wallet 250. Test-only cleanup candidate. Browser partial conversion and balance checkout passed. Next reschedule one remaining slot, verify preserved historical price and no wallet change. No deployment or production promotion.
+
+
+### Integrated QA — reschedule
+Operator rescheduled slot f0475649-05f6-4cbb-a5a1-2c2e3062b7ba from Dec 23 13:00 to Dec 20 17:00. Live readback same slot ID, booked, original 200 preserved, wallet 250, other slots unchanged. Next test conversion of moved slot and 12-hour cutoff separately. No deployment.
