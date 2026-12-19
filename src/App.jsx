@@ -1051,6 +1051,25 @@ function CustomerApp() {
   const balanceReady=profileState==="ready"&&validWalletAmount(profile.balance);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [headerNotificationsOpen, setHeaderNotificationsOpen] = useState(false);
+  const [headerActivity,setHeaderActivity]=useState({owner:null,state:"loading",items:[]});
+  useEffect(()=>{
+    if(!currentUserId){setHeaderActivity({owner:null,state:"loading",items:[]});return;}
+    let active=true,request=0;
+    async function refresh(){
+      const version=++request;
+      try{
+        const {data,error}=await supabase.rpc("berry_my_activity_history");
+        if(error||!Array.isArray(data))throw Error("Activity unavailable");
+        if(active&&version===request)setHeaderActivity({owner:currentUserId,state:"ready",items:data});
+      }catch{if(active&&version===request)setHeaderActivity({owner:currentUserId,state:"error",items:[]});}
+    }
+    refresh();
+    const timer=setInterval(()=>{if(document.visibilityState==="visible")refresh();},30000);
+    window.addEventListener("focus",refresh);
+    return()=>{active=false;clearInterval(timer);window.removeEventListener("focus",refresh);};
+  },[currentUserId]);
+  const headerActivityState=headerActivity.owner===currentUserId?headerActivity.state:"loading";
+  const headerActivityItems=headerActivityState==="ready"?headerActivity.items:[];
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const pendingSection=useRef(null);
   const [eventResume,setEventResume]=useState(null);
@@ -2299,7 +2318,7 @@ function CustomerApp() {
             </button>
           ) : (
             <div className="berry-header-account">
-              <div className="berry-header-notifications"><button className="cf-btn berry-header-bell" aria-label="Notifications" aria-expanded={headerNotificationsOpen} onClick={()=>{setAccountMenuOpen(false);setHeaderNotificationsOpen(v=>!v);}}><Bell size={19}/><i/></button>{headerNotificationsOpen&&<div className="berry-header-notification-popover"><strong>Notifications</strong><p>Open My Account to view your latest booking, wallet and account activity.</p><button className="cf-btn" onClick={()=>{goToView("account");setHeaderNotificationsOpen(false)}}>View account activity</button></div>}</div>
+              <div className="berry-header-notifications"><button className="cf-btn berry-header-bell" aria-label="Notifications" aria-expanded={headerNotificationsOpen} onClick={()=>{setAccountMenuOpen(false);setHeaderNotificationsOpen(v=>!v);}}><Bell size={19}/>{(headerActivityItems.length>0||(restrictionReady&&bookingRestricted))&&<i/>}</button>{headerNotificationsOpen&&<div className="berry-header-notification-popover"><strong>Notifications</strong>{restrictionReady&&bookingRestricted&&<p>Account access is currently restricted.</p>}{headerActivityItems.slice(0,3).map((e,i)=><p key={e.event_type+e.occurred_at+i}>{e.event_label} · {new Date(e.occurred_at).toLocaleDateString("en-PH",{month:"short",day:"numeric",timeZone:"Asia/Manila"})}</p>)}{headerActivityState!=="ready"?<p role="status">{headerActivityState==="error"?"Notifications unavailable. Retrying automatically.":"Loading notifications…"}</p>:!headerActivityItems.length&&<p>You're all caught up.</p>}<button className="cf-btn" onClick={()=>{goToView("account");setHeaderNotificationsOpen(false)}}>View account activity</button></div>}</div>
               <Avatar name={profile.name} avatarUrl={profile.avatar_url} size={32}/>
               <button
                 className="cf-btn"
@@ -3403,7 +3422,7 @@ function AccountView({ restriction, loggedIn, myTab, setMyTab, bookings, booking
   const activityRequest=useRef(0),verificationRequest=useRef(0),verifyLock=useRef(false),nameLock=useRef(false),accountMounted=useRef(false);
   const [emailVerified,setEmailVerified]=useState(false),[verifyBusy,setVerifyBusy]=useState(false),[verifyNotice,setVerifyNotice]=useState("");
   const [editingName,setEditingName]=useState(false),[displayName,setDisplayName]=useState(profile.name||""),[nameBusy,setNameBusy]=useState(false);
-  const [accountSection,setAccountSection]=useState("bookings"),[notificationsOpen,setNotificationsOpen]=useState(false);
+  const [accountSection,setAccountSection]=useState("bookings");
   const upcomingBookings = bookings.filter((b) => b.status === "booked" && b.startAt > clock);
   const pastBookings = bookings.filter((b) => b.status === "booked" && b.startAt <= clock).reverse();
   const cancelledBookings = bookings.filter((b) => b.status === "cancelled" || b.status === "converted").reverse();
@@ -3624,7 +3643,6 @@ function AccountView({ restriction, loggedIn, myTab, setMyTab, bookings, booking
         </div>
         <div className="berry-vip-progress"><div><strong>👑 VIP Progress</strong><span>Coming soon</span></div><div className="berry-vip-track"><i/></div><small>🏆 VIP rewards are being prepared.</small></div>
         <div className="berry-account-wallet"><span>💳 Wallet Balance</span><strong>{walletBalanceLabel(profile.balance,balanceReady)}</strong><button className="cf-btn berry-add-funds" onClick={()=>setAccountSection("wallet")}><WalletCards size={16}/> View wallet</button></div>
-        <div className="berry-account-bell-wrap"><button className="cf-btn berry-account-bell" aria-label="Account notifications" aria-expanded={notificationsOpen} onClick={()=>setNotificationsOpen(v=>!v)}><Bell size={20}/>{(activityHistory.length>0||restriction?.suspended_until)&&<i/>}</button>{notificationsOpen&&<div className="berry-notification-popover"><strong>Notifications</strong>{restriction?.suspended_until&&<p>Account access is currently restricted.</p>}{activityState==="ready"&&activityHistory.slice(0,3).map((e,i)=><button key={e.event_type+e.occurred_at+i} onClick={()=>{setAccountSection("activity");setNotificationsOpen(false)}}><span>{e.event_label}</span><small>{new Date(e.occurred_at).toLocaleDateString("en-PH",{month:"short",day:"numeric"})}</small></button>)}{activityState!=="ready"?<p role="status">{activityState==="error"?"Notifications unavailable. Retrying automatically.":"Loading notifications…"}</p>:!activityHistory.length&&!restriction?.suspended_until&&<p>You're all caught up.</p>}</div>}</div>
       </div>
 
       <nav className="berry-account-nav" aria-label="My account sections">
