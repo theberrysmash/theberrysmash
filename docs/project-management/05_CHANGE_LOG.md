@@ -1,3 +1,6 @@
+# 2026-12-20 — Consolidated production release READY
+Official domain theberrysmash.com independently resolves dpl_GL2fRNZyMUip3KocsXruxjDCmjLu READY exact SHA 5c4c1e7c76c724486ab1f2096ed4afb04a066ef0; aliases apex and www. Rollback dpl_DN7Sno4MtRB3XxgN1pxE8RqyqewF. Admin grouped calendar and rental inquiry notice released with approval; no database changes, Court1 opening reserved to owners. Browser contact handler and post-release visual checks outstanding. Next Vercel client account phone verification/ownership transfer, no transfer or billing change yet.
+
 # 2026-12-20 — Desktop inquiry access
 Owner reported direct links did not launch on desktop and approved browser Gmail alternative. Commit 5c4c1e7c76c724486ab1f2096ed4afb04a066ef0 uses Gmail compose URL with encoded recipient/subject/body and safe new tab; requires Gmail sign-in. Phone remains tel link, desktop requires calling handler, mobile launch unverified. Preview dpl_CKMpdBbYxRekrRc7rUTAJZhqstmf https://courtflow-bah4ngixf-iseany.vercel.app; build and browser acceptance pending. No redesign, database or production changes. Next explicit production approval for consolidated admin/footer changes, then resume turnover (Vercel custody, client admin access, recovery and manuals). Owners control reopening.
 
