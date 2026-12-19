@@ -1,4 +1,7 @@
 # Decision log
+
+## 2026-12-20 — Customer calendar visibility
+Owner superseded the frosted-glass proposal: disabled courts must be omitted entirely from customer timetable columns; glass deferred. Commit `5f512ce7cde07e6cfb07ae9aa108887971e1499c` filters headers, cells and colgroup by booking_enabled, adjusts section span and minimum width, and handles zero enabled courts. Source readback checked; build and browser acceptance pending. No database changes or production promotion authorized. Next: verify preview and owner visual acceptance before production update; reopening remains separately gated.
 ## 2026-12-11 — Approved project realignment
 Adopt seven sequential phases in Master Roadmap v2.0; one active task; feature freeze; unrelated ideas deferred; evidence-based completion. Preserve existing implementation and production. Resume phase 1 task 1.1. Paddle notification backend resumes at 2.13, integrated testing phase 5, cleanup phase 6 subject to security exceptions.
 ## 2026-12-11 — Living documentation
