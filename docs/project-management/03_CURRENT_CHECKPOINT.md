@@ -1196,3 +1196,7 @@ Preview dpl_Dxb71drbStqsRc7cB7tzsq9iN6EC READY at 3d112587; operator saved walk-
 
 
 Operator confirmed customer preview Dec 21 14:00 and 15:00 unavailable after admin walk-in. Rendered cross-view availability passed; not a concurrent race test. Next court activation release gate and remaining security QA. Preserve expansion courts disabled and maintenance.
+
+
+### Court activation release — Dec 20
+Rollback-only admin enable/disable Court 2 and nonadmin rejection passed. Booking-path validator checks reconciled; existing UI switches unlocked with busy/readback guards in 6b64def. Staged activation release applied with guarded court-state preflight; initial SQL syntax error corrected before successful transaction. Readback confirms guard released, Court 1 enabled maintenance_booking, Courts 2–5 disabled. No court data changed. UI preview deployment and rendered toggle acceptance pending; no production promotion. Next launch-critical security and cleanup gates.
