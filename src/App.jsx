@@ -4329,7 +4329,7 @@ function PaddleRentalAdmin(){
 }
 
 function walkInChoices(snapshot,courtId,date,today,now=Date.now()){
-  if(!snapshot||snapshot.courtId!==courtId||snapshot.date!==date||snapshot.court.status!=="active"||!Number.isInteger(snapshot.months)||snapshot.months<0||date<today||date>addMonths(today,snapshot.months))return [];
+  if(!snapshot||snapshot.courtId!==courtId||snapshot.date!==date||!["active","maintenance_booking"].includes(snapshot.court.status)||!Number.isInteger(snapshot.months)||snapshot.months<0||date<today||date>addMonths(today,snapshot.months))return [];
   const closure=calendarClosure(snapshot.closures,courtId,date);
   const occupied=new Set(snapshot.availability.map(r=>Number(r.start_time.slice(0,2))));
   return calendarHours(snapshot.court).filter(h=>slotIsFuture(date,h,now)&&!occupied.has(h)&&!closure?.fullDay&&!closure?.partialHours?.has(h));
