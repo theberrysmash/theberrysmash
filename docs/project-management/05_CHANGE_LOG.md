@@ -980,3 +980,7 @@ Operator completed Pay now on admin-added ₱100 event registration via account 
 
 ## 2026-12-19 — Pricing configuration activation
 Applied approved Court 1 daily rates and enabled rate editing on all five courts; maintenance and disabled expansion preserved. Consolidated preview READY at 6837c70; balance Edge v25 deployed and source verified. Events publish/register authenticated execution temporarily revoked, refunds preserved. No production promotion. Browser acceptance pending.
+
+
+### 2026-12-19 — Conversion correction
+Activated historical slot rental-only conversion correction (53675e3; recovery 93f33fc). Rollback functional fixture passed mixed rates, fee exclusion and duplicate rejection. Existing test wallet 650 unchanged; browser retest pending.
