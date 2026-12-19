@@ -977,3 +977,6 @@ Implemented backend support for customer payment of admin_unpaid event registrat
 
 ### 2026-12-18 — E7 Pay now browser acceptance
 Operator completed Pay now on admin-added ₱100 event registration via account balance. DB confirms test only registration confirmed, amount 100, payment_method balance, paid_at and terms accepted populated, customer balance 800 from 900, exactly one event_payment ledger row. Feature acceptance passed for balance path. GCash path for admin_unpaid remains untested in browser. Next resume paid reschedule decline/refund flow using this confirmed registration where applicable.
+
+## 2026-12-19 — Pricing configuration activation
+Applied approved Court 1 daily rates and enabled rate editing on all five courts; maintenance and disabled expansion preserved. Consolidated preview READY at 6837c70; balance Edge v25 deployed and source verified. Events publish/register authenticated execution temporarily revoked, refunds preserved. No production promotion. Browser acceptance pending.
