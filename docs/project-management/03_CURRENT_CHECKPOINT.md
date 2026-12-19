@@ -1,3 +1,6 @@
+# 2026-12-20 — Desktop inquiry access
+Owner reported direct links did not launch on desktop and approved browser Gmail alternative. Commit 5c4c1e7c76c724486ab1f2096ed4afb04a066ef0 uses Gmail compose URL with encoded recipient/subject/body and safe new tab; requires Gmail sign-in. Phone remains tel link, desktop requires calling handler, mobile launch unverified. Preview dpl_CKMpdBbYxRekrRc7rUTAJZhqstmf https://courtflow-bah4ngixf-iseany.vercel.app; build and browser acceptance pending. No redesign, database or production changes. Next explicit production approval for consolidated admin/footer changes, then resume turnover (Vercel custody, client admin access, recovery and manuals). Owners control reopening.
+
 # 2026-12-20 — Approved centered footer refinement
 Owner screenshot confirmed notice visible but disliked spacing; approved centered compact text/icons, larger 18px heading/14px description, deep sage palette icons, remove upper line and place divider above copyright. Commit a3bc98018a0bc11d74d109b08df5b96d83d5b12f; existing phone/email links and admin schedule unchanged. Preview dpl_DGD7QLcXHtTjNcMYU4X8ioGKkqjW https://courtflow-qnba84va4-iseany.vercel.app. Build/render acceptance pending; production approval required. No DB changes or reopening.
 
