@@ -1173,3 +1173,7 @@ CI #41 run 50382504284 passed both jobs including exact atomic package on fresh 
 
 ### 2026-12-19 — Conversion correction
 Mixed-rate conversion defect found in operator test: 216.67/216.66/216.67 instead of 200/200/250; all converted, wallet 650 correct. Owner approved rental-only credit excluding fees. Staged fix 53675e3, recovery 93f33fc. Actual rollback fixture paid 660, rental 650, converted highest price first, each exact historical credit and duplicate rejected; total 650. Applied exact staged definition with partial-conversion guard; live readback active, anon/authenticated execute false, wallet unchanged. Browser retest and cutoff/ownership regression pending; next balance checkout using existing test wallet. No frontend deployment.
+
+
+### Integrated QA — balance checkout and partial conversion
+Operator completed preview balance checkout and conversion. Live readback booking b37bf8e0-2377-49cc-8659-503103194676 paid by balance 650; Dec 23 13:00 and 14:00 booked at 200 each; 15:00 converted at 250; wallet 250. Test-only cleanup candidate. Browser partial conversion and balance checkout passed. Next reschedule one remaining slot, verify preserved historical price and no wallet change. No deployment or production promotion.
