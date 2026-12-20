@@ -3805,7 +3805,7 @@ function OperationsHub({courtId,courtName="Court 1",customers,adminDisplayName,o
   const selected=slots.find(s=>s.h===selectedHour);
   const name=p=>customers.find(c=>c.id===p.user_id)?.name||"Customer";
   return <div style={{display:"grid",gap:16,marginBottom:24}}>
-    <div className="berry-hub-heading berry-overview-heading"><div><h2 style={{margin:0,fontSize:26,overflowWrap:"anywhere"}}>{adminDisplayName?`Good ${Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Manila",hour:"2-digit",hourCycle:"h23"}).format(new Date()))<12?"morning":Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Manila",hour:"2-digit",hourCycle:"h23"}).format(new Date()))<18?"afternoon":"evening"}, ${adminDisplayName.charAt(0).toUpperCase()+adminDisplayName.slice(1)}.`:"Operations overview"}</h2><p style={{color:COLORS.muted,margin:"6px 0"}}>{new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"Asia/Manila"}).format(new Date(date+"T12:00:00+08:00"))}<span className="berry-overview-desktop-detail"> · {courtName} · Refreshes every 15 seconds</span></p></div></div>
+    <div className="berry-hub-heading berry-overview-heading"><div><h2 style={{margin:0,fontSize:26,overflowWrap:"anywhere"}}>{adminDisplayName?`Good ${Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Manila",hour:"2-digit",hourCycle:"h23"}).format(new Date()))<12?"morning":Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Manila",hour:"2-digit",hourCycle:"h23"}).format(new Date()))<18?"afternoon":"evening"}, ${adminDisplayName.charAt(0).toUpperCase()+adminDisplayName.slice(1)}.`:"Operations overview"}</h2><p style={{color:COLORS.muted,margin:"6px 0"}}>{new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"Asia/Manila"}).format(new Date(date+"T12:00:00+08:00"))}</p></div></div>
     <div className="berry-hub-metrics berry-executive-overview">{[["Reserved court value",money(bookings.reduce((s,b)=>s+Number(b.price),0)),"Rental value, not cash received",onReports,CreditCard],["Hours reserved",bookings.length,"View today's reservations",onBookings,Calendar],["Court utilization",utilization===null?"—":utilization+"%","Booked / open operating hours",onBookings,Clock],["Payments to review",payments.length+(payments.length===100?"+":""),"Open verification queue",onPayments,ListChecks]].map(([label,value,description,go,Icon],i)=><button key={label} type="button" className={"cf-btn berry-overview-card berry-overview-metric-"+i} onClick={()=>go(date)} style={{...card,background:i===3&&payments.length>0?"#f5e7ce":"#fff",textAlign:"left",color:COLORS.onyx,display:"grid",gap:10,cursor:"pointer"}}><div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8}}><span style={{background:COLORS.pineLight,color:COLORS.pine,borderRadius:10,padding:10,display:"inline-flex"}}><Icon size={20}/></span><ChevronRight size={17} color={COLORS.muted}/></div><span style={{color:COLORS.muted,fontSize:13}}>{label}</span><strong style={{fontSize:28}}>{value}</strong><span className="berry-overview-description" style={{fontSize:12,color:COLORS.muted}}>{description}</span></button>)}</div>
     <div className="berry-overview-action"><button className="cf-btn berry-overview-walk-in" style={action} onClick={onWalkIn}>+ Walk-in booking</button></div>
     {payments.length>0&&<div className="berry-hub-heading" style={{...card,background:"#f5e7ce"}}><div><strong>{payments.length}{payments.length===100?"+":""} payments need verification</strong><p style={{margin:"5px 0",fontSize:13}}>{money(payments.reduce((s,p)=>s+Number(p.amount),0))} in displayed queue</p></div><button className="cf-btn" style={action} onClick={onPayments}>Review payments</button></div>}
@@ -5379,7 +5379,8 @@ dialog::backdrop{background:#102b3599}
 .berry-directory-table th{font-size:11px;font-weight:600;color:${COLORS.muted};background:${COLORS.ivory};padding:12px}
 .berry-directory-table td{padding:16px 12px;border-bottom:1px solid ${COLORS.border};vertical-align:middle}
 .berry-directory-table tbody tr:hover{background:#f6f9f7}
-.berry-overview-action{display:flex;justify-content:flex-end;min-width:0}
+.berry-overview-action{display:flex;justify-content:stretch;min-width:0}
+.berry-overview-action>.berry-overview-walk-in{width:100%!important;max-width:100%;min-height:44px}
 .berry-admin-slot-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 .berry-admin-slot-grid>*{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .berry-hub-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -5439,9 +5440,9 @@ dialog::backdrop{background:#102b3599}
 .berry-admin-main input,.berry-admin-main select,.berry-admin-main textarea{max-width:100%;min-width:0}
 .berry-admin-main dialog{max-width:94vw}
 .berry-overview-heading h2{font-size:clamp(20px,4.5vw,26px)!important}
-.berry-overview-desktop-detail{display:none}
-.berry-overview-action{display:flex;justify-content:flex-end;min-width:0}
-.berry-overview-action>.berry-overview-walk-in{width:auto!important;max-width:100%;min-height:44px;white-space:normal}
+
+.berry-overview-action{display:flex;justify-content:stretch;min-width:0}
+.berry-overview-action>.berry-overview-walk-in{width:100%!important;max-width:100%;min-height:44px;white-space:normal}
 .berry-executive-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px}
 .berry-executive-overview>.berry-overview-metric-2{grid-column:1/-1;border-top:1px solid #ffffff55!important}
 .berry-executive-overview .berry-overview-description{display:none}
