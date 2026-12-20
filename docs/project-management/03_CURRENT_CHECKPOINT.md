@@ -1,3 +1,6 @@
+# CURRENT STATE — Customer directory breakpoint refinement
+Owner specified 630px inclusive instead of 600px. Commit 3558dcb7b2b6d64d2b5f603dfeca9d7aef8d2cdd synchronizes CSS and search focus media query; source readback passed. Preview dpl_9PgQsGVaRLB21c9daw1zZv85ChGx https://courtflow-ns2st65ex-iseany.vercel.app/admin initiated. Test at 630/631px and smaller widths; other acceptance gates unchanged. No DB or production changes.
+
 # CURRENT STATE — Customer directory responsive controls
 Owner accepted overview and requested mobile search/filter icons, desktop unchanged. Commit 09442a2740ed1bf2eca39192a23b4e3b05de91e2 adds accessible toggle controls at <=600px, search focus and existing sort dropdown, preserves query/sort state and handlers. Source readback passed. Preview dpl_DVzJ4H3n6krHpkyiSJwjRvP7s9PQ https://courtflow-7xapoovw2-iseany.vercel.app/admin initiated; visual acceptance pending. No DB or production changes. Next verify build and owner mobile/desktop directory acceptance, remaining admin tabs and release approval.
 
