@@ -3018,7 +3018,7 @@ function CustomerEventsPage({userId,onLogin,profile,balanceReady,reloadProfile,r
       return false;
     }
   }
-  useEffect(()=>{load();return()=>{++request.current;};},[userId,inviteToken]);
+  useEffect(()=>{load();const refresh=()=>{if(document.visibilityState==="visible"&&!lock.current)load();};const id=setInterval(refresh,15000);window.addEventListener("focus",refresh);document.addEventListener("visibilitychange",refresh);return()=>{clearInterval(id);window.removeEventListener("focus",refresh);document.removeEventListener("visibilitychange",refresh);++request.current;};},[userId,inviteToken]);
   useEffect(()=>{const id=setInterval(()=>setClock(Date.now()),1000);return()=>clearInterval(id);},[]);
 
   useEffect(()=>{
