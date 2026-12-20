@@ -5038,7 +5038,7 @@ function AdminView({ courtId, adminId, onLogout, logoutBusy }) {
         {adminTab === "reports" && <RevenueReports courtId={courtId} />}
         {adminTab === "customers" && <CustomerDirectory customers={customers} search={customerSearch} setSearch={setCustomerSearch} saveNote={saveCustomerNote} savingNoteId={savingNoteId} onChanged={loadCustomers} loadState={customerLoadState} actionLock={customerActionLock} actionBusy={customerActionBusy} setActionBusy={setCustomerActionBusy} actionUncertain={customerActionUncertain} setActionUncertain={setCustomerActionUncertain} />}
 
-        {adminTab === "requests" && <PaymentVerification customers={customers} courtId={courtId} />}
+        {adminTab === "requests" && <><PaymentVerification customers={customers} courtId={courtId} /><EventRefundQueue /></>}
         {adminTab === "feedback" && <FeedbackInbox />}
         {adminTab === "settings" && (
           <div className="berry-settings"><header><h2 style={{fontSize:26,margin:"0 0 6px"}}>Settings</h2><p style={{color:COLORS.muted,margin:"0 0 24px"}}>Manage how your court operates.</p></header>
@@ -6038,6 +6038,52 @@ function PaymentVerification({customers,courtId}) {
         </div>
       </StudioModal>}
     </div>}
+  </section>;
+}
+
+function EventRefundQueue() {
+  const [rows,setRows]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false);
+  const [proofs,setProofs]=useState({});
+  const lock=useRef(false);
+  async function load(){
+    setLoading(true);setError("");
+    try{const {data,error}=await supabaseAdmin.rpc("berry_admin_event_refunds");if(error)throw error;setRows((data||[]).filter(r=>["reconcile_payment","manual_refund_pending","awaiting_preference"].includes(r.status)));}
+    catch{setRows([]);setError("Unable to load event refunds.");}
+    finally{setLoading(false);}
+  }
+  useEffect(()=>{load();},[]);
+  async function reconcile(row,wasPaid){
+    if(lock.current)return;const reason=window.prompt(wasPaid?"Where was the payment verified?":"Why is no refund due?")?.trim();if(!reason)return;
+    lock.current=true;setBusy(true);setError("");setNotice("");
+    try{const {data,error}=await supabaseAdmin.rpc("berry_event_reconcile_cancelled_gcash",{p_refund:row.refund_id,p_was_paid:wasPaid,p_reason:reason});if(error||!["awaiting_preference","closed_no_refund"].includes(data))throw error||Error("Unconfirmed");await load();setNotice(wasPaid?"Payment reconciled. Customer can now choose the refund method.":"Reconciliation closed with no refund due.");}
+    catch{setError("Reconciliation could not be confirmed. Refresh before retrying.");}
+    finally{lock.current=false;setBusy(false);}
+  }
+  async function complete(row){
+    const f=proofs[row.refund_id]||{};if(lock.current||!f.file||!f.reference?.trim())return;
+    if(!["image/png","image/jpeg","image/webp"].includes(f.file.type)||!f.file.size||f.file.size>5242880){setError("Choose a PNG, JPEG or WebP refund proof up to 5 MB.");return;}
+    lock.current=true;setBusy(true);setError("");setNotice("");
+    try{
+      const auth=await supabaseAdmin.auth.getUser();const adminId=auth.data?.user?.id;if(auth.error||!adminId)throw Error("Admin session unavailable");
+      const ext=f.file.type==="image/png"?"png":f.file.type==="image/webp"?"webp":"jpg",path=adminId+"/"+row.refund_id+"/"+crypto.randomUUID()+"."+ext;
+      const up=await supabaseAdmin.storage.from("berry-event-refund-proofs").upload(path,f.file,{contentType:f.file.type,upsert:false});if(up.error)throw up.error;
+      const done=await supabaseAdmin.rpc("berry_event_complete_manual_refund",{p_request:row.refund_id,p_reference:f.reference.trim(),p_proof_path:path});if(done.error)throw done.error;
+      setProofs(v=>{const n={...v};delete n[row.refund_id];return n;});await load();setNotice("Manual event refund marked complete with proof.");
+    }catch{setError("Refund completion could not be confirmed. Refresh before retrying.");}
+    finally{lock.current=false;setBusy(false);}
+  }
+  const money=n=>Number(n).toLocaleString("en-PH",{style:"currency",currency:"PHP"}),panel={background:"#fff",border:"1px solid "+COLORS.border,borderRadius:12,padding:18};
+  return <section style={{marginTop:24}} aria-label="Pending event refunds">
+    <div className="berry-hub-heading"><div><h3 style={{margin:"0 0 6px"}}>Pending event refunds</h3><p style={{fontSize:13,color:COLORS.muted,margin:0}}>Reconcile cancelled GCash payments and complete manual event refunds.</p></div><button className="cf-btn" disabled={busy||loading} onClick={load} style={{background:COLORS.pine,color:"#fff",padding:"10px 14px",borderRadius:8}}>Refresh refunds</button></div>
+    {error&&<p role="alert" style={{color:COLORS.danger}}>{error}</p>}{notice&&<p role="status">{notice}</p>}
+    {!loading&&!error&&!rows.length&&<div style={{...panel,marginTop:14}}><strong>No pending event refunds.</strong></div>}
+    {loading&&<div style={{...panel,marginTop:14}}>Loading event refunds…</div>}
+    {!loading&&rows.map(row=><div key={row.refund_id} style={{...panel,marginTop:12}}>
+      <div className="berry-hub-heading"><div><strong>{row.event_title}</strong><div style={{fontSize:13,color:COLORS.muted,marginTop:4}}>{row.guest_name||"Customer"} · {row.status.replaceAll("_"," ")}</div></div><strong>{money(row.amount)}</strong></div>
+      {row.status==="reconcile_payment"&&<div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:12}}><button className="cf-btn" disabled={busy} onClick={()=>reconcile(row,true)} style={{background:COLORS.pine,color:"#fff",padding:"9px 12px",borderRadius:8}}>Funds were received</button><button className="cf-btn" disabled={busy} onClick={()=>reconcile(row,false)} style={{background:COLORS.dangerBg,color:COLORS.danger,padding:"9px 12px",borderRadius:8}}>No payment received</button></div>}
+      {row.status==="awaiting_preference"&&<p style={{fontSize:13,marginBottom:0}}>Waiting for the customer to choose account balance or GCash refund.</p>}
+      {row.status==="manual_refund_pending"&&<div style={{display:"grid",gap:10,marginTop:12}}><label className="cf-label">Refund reference<input className="cf-input" value={proofs[row.refund_id]?.reference||""} disabled={busy} onChange={e=>setProofs(v=>({...v,[row.refund_id]:{...v[row.refund_id],reference:e.target.value}}))}/></label><label className="cf-label">Refund proof<input className="cf-input" type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} onChange={e=>setProofs(v=>({...v,[row.refund_id]:{...v[row.refund_id],file:e.target.files?.[0]||null}}))}/></label><button className="cf-btn" disabled={busy||!proofs[row.refund_id]?.file||!proofs[row.refund_id]?.reference?.trim()} onClick={()=>complete(row)} style={{background:COLORS.pine,color:"#fff",padding:"10px 14px",borderRadius:8}}>Complete refund</button></div>}
+    </div>)}
   </section>;
 }
 
