@@ -5042,7 +5042,7 @@ function AdminView({ courtId, adminId, onLogout, logoutBusy }) {
         {adminTab === "reports" && <RevenueReports courtId={courtId} />}
         {adminTab === "customers" && <CustomerDirectory customers={customers} search={customerSearch} setSearch={setCustomerSearch} saveNote={saveCustomerNote} savingNoteId={savingNoteId} onChanged={loadCustomers} loadState={customerLoadState} actionLock={customerActionLock} actionBusy={customerActionBusy} setActionBusy={setCustomerActionBusy} actionUncertain={customerActionUncertain} setActionUncertain={setCustomerActionUncertain} />}
 
-        {adminTab === "requests" && <><PaymentVerification customers={customers} courtId={courtId} /><EventRefundQueue /></>}
+        {adminTab === "requests" && <><PaymentVerification customers={customers} courtId={courtId} /><EventPaymentVerification /><EventRefundQueue /></>}
         {adminTab === "feedback" && <FeedbackInbox />}
         {adminTab === "settings" && (
           <div className="berry-settings"><header><h2 style={{fontSize:26,margin:"0 0 6px"}}>Settings</h2><p style={{color:COLORS.muted,margin:"0 0 24px"}}>Manage how your court operates.</p></header>
@@ -6042,6 +6042,41 @@ function PaymentVerification({customers,courtId}) {
         </div>
       </StudioModal>}
     </div>}
+  </section>;
+}
+
+function EventPaymentVerification() {
+  const [rows,setRows]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false),[receiptUrls,setReceiptUrls]=useState({});
+  const lock=useRef(false);
+  async function load(){
+    setLoading(true);setError("");setNotice("");
+    try{const {data,error}=await supabaseAdmin.rpc("berry_admin_event_payments");if(error||!Array.isArray(data))throw error||Error("Queue unavailable");setRows(data);}
+    catch{setRows([]);setError("Unable to load event payments.");}
+    finally{setLoading(false);}
+  }
+  useEffect(()=>{load();},[]);
+  async function openReceipt(row){
+    if(lock.current||!row.receipt_path)return;lock.current=true;setBusy(true);setError("");
+    try{const {data,error}=await supabaseAdmin.storage.from("berry-event-payment-receipts").createSignedUrl(row.receipt_path,300);if(error||!data?.signedUrl)throw error||Error("Receipt unavailable");setReceiptUrls(v=>({...v,[row.registration_id]:data.signedUrl}));}
+    catch{setError("Event receipt could not be opened. Refresh and retry.");}
+    finally{lock.current=false;setBusy(false);}
+  }
+  async function review(row,approve){
+    if(lock.current)return;let reason=null;if(!approve){reason=window.prompt("Reason for rejecting this event payment?")?.trim();if(!reason)return;}if(!window.confirm(approve?"Confirm that the GCash funds were received for this event registration?":"Reject this event payment?"))return;
+    lock.current=true;setBusy(true);setError("");setNotice("");
+    try{const {error}=await supabaseAdmin.rpc("berry_event_verify_payment",{p_registration:row.registration_id,p_approve:approve,p_reason:reason});if(error)throw error;await load();setNotice(approve?"Event payment verified.":"Event payment rejected.");}
+    catch{setError("Event payment review could not be confirmed. Refresh before retrying.");}
+    finally{lock.current=false;setBusy(false);}
+  }
+  const money=n=>Number(n).toLocaleString("en-PH",{style:"currency",currency:"PHP"}),panel={background:"#fff",border:"1px solid "+COLORS.border,borderRadius:12,padding:18};
+  return <section style={{marginTop:24}} aria-label="Pending event payments">
+    <div className="berry-hub-heading"><div><h3 style={{margin:"0 0 6px"}}>Pending event payments</h3><p style={{fontSize:13,color:COLORS.muted,margin:0}}>Verify GCash receipts for event registrations before confirmation.</p></div><button className="cf-btn" disabled={busy||loading} onClick={load} style={{background:COLORS.pine,color:"#fff",padding:"10px 14px",borderRadius:8}}>Refresh events</button></div>
+    {error&&<p role="alert" style={{color:COLORS.danger}}>{error}</p>}{notice&&<p role="status">{notice}</p>}
+    {loading?<div style={{...panel,marginTop:14}}>Loading event payments…</div>:!error&&!rows.length?<div style={{...panel,marginTop:14}}><strong>No event payments awaiting verification.</strong></div>:rows.map(row=><div key={row.registration_id} style={{...panel,marginTop:12}}>
+      <div className="berry-hub-heading"><div><strong>{row.participant_name}</strong><div style={{fontSize:13,color:COLORS.muted,marginTop:4}}>{row.event_title} · {row.event_date}</div><div style={{fontSize:12,color:COLORS.muted,marginTop:3}}>{row.participant_email||row.participant_phone||"No account contact"}</div></div><strong>{money(row.amount)}</strong></div>
+      {row.state==="withdrawn"&&<p style={{fontSize:13,color:COLORS.warn}}>Participant withdrew after submitting this receipt. Verify whether funds were actually received; approval will not reactivate the registration.</p>}
+      <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:12}}><button className="cf-btn" disabled={busy} onClick={()=>openReceipt(row)}>View receipt</button>{receiptUrls[row.registration_id]&&<a href={receiptUrls[row.registration_id]} target="_blank" rel="noopener noreferrer" className="cf-btn" style={{padding:"9px 12px"}}>Open receipt</a>}<button className="cf-btn" disabled={busy} onClick={()=>review(row,true)} style={{background:COLORS.pine,color:"#fff",padding:"9px 12px",borderRadius:8}}>Approve</button><button className="cf-btn" disabled={busy} onClick={()=>review(row,false)} style={{background:COLORS.dangerBg,color:COLORS.danger,padding:"9px 12px",borderRadius:8}}>Reject</button></div>
+    </div>)}
   </section>;
 }
 
