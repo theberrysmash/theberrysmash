@@ -3,6 +3,11 @@ Owner accepted production customer calendar and Events correction and explicitly
 
 # Decision log
 
+## 2026-12-21 — E7 activation remains a separate approval gate
+Events implementation/acceptance work may continue commit-only, but public activation is distinct from implementation. Keep authenticated EXECUTE revoked for berry_publish_event and berry_event_register until remaining acceptance is complete and owner explicitly approves activation. Preserve approved event types only: Open Play, Tournament, Exclusive Event. Preserve open-ended verified GCash refund preference; do not restore obsolete automatic 72-hour GCash refund conversion. Registration/withdrawal use in-app/profile notification behavior rather than routine email; critical cancellation/reschedule/refund lifecycle email remains permitted.
+
+
+
 ## 2026-12-20 — Approved stacked court timetable
 Owner superseded compact vertical columns with one timetable per enabled court, centered title, Morning (<11), Afternoon (11–17), Evening (17 onward), time range beside existing availability button. Commits 4baac65701ed92bd4cd9d8c58c894151f9554d19 and 742fe9b7d747859a44ee5645600332d07ad94f98. Existing selected-court availability and checkout guards retained; other courts show Check availability until selected. Existing full-day closure behavior retained (switching from closed court requires follow-up if expansion enabled). Preview dpl_FTKJhPVfdgKYLkgqP8iXzUhfk1G1 https://courtflow-ls12s28k9-iseany.vercel.app. Build/visual acceptance pending. No DB changes or production promotion. Next verify build, owner visual review and release approval.
 
