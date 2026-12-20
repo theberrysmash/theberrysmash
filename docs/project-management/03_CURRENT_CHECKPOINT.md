@@ -1,3 +1,6 @@
+# CURRENT STATE — 2026-12-20 Executive overview button refinement
+Owner approved compact right-aligned mobile Walk-in booking button, 44px minimum touch target, no other visual changes. Source commit 3373fe979649d2ab63aa5925b618b3dc4547591c; src/App.jsx only, targeted mobile CSS and class, existing handler retained. Source readback passed. Prior navigation preview dpl_5PGVAo9YM94DSBHSxhioifekRkVW independently READY. New build and rendered acceptance pending; check automatic preview before requesting consolidated build. No DB or production changes. Next verify mobile button and remaining navigation/page acceptance, then explicit production approval and turnover.
+
 # 2026-12-20 — Mobile navigation correction
 Owner rejected header/dropdown and close alignment. Commit 7a82dd5a50bb41997853a6fd0c5b78f4927f2432 replaces mobile header with branding and two-line menu, moves existing logout handler into full-screen navigation footer, fixes close button width overriding nav button rule. Desktop header unchanged. Preview dpl_5PGVAo9YM94DSBHSxhioifekRkVW https://courtflow-c8wsnlgno-iseany.vercel.app/admin initiated; build and visual acceptance pending. Previous preview superseded. No database or production changes.
 
