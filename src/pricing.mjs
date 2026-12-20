@@ -9,10 +9,10 @@ export function computeManualTotal(basePrice,method){const base=priceCents(baseP
 export function quoteLabel(value){return Number.isFinite(value)?"₱"+value.toFixed(2):"Unavailable";}
 export function computeTotal(basePrice,method){if(!Number.isFinite(basePrice))return NaN;if(!method||method.isBalance)return basePrice;if(method.fee_type!==undefined)return computeManualTotal(basePrice,method);return NaN;}
 
-// Shared daily-period quote calculation; null periods preserve legacy flat pricing.
+// Pricing is schedule-authoritative. Missing periods are unavailable; there is no flat-rate fallback.
 export function configuredSlotRate(rate,periods,hour){
  if(!Number.isInteger(hour)||hour<0||hour>22)return NaN;
- if(periods==null)return validConfiguredRate(rate)?Number(rate):NaN;
+ if(periods==null)return NaN;
  if(!Array.isArray(periods)||periods.some(p=>!p||!Number.isInteger(p.start)||!Number.isInteger(p.end)||p.start<0||p.end>23||p.start>=p.end||!validConfiguredRate(p.rate)))return NaN;
  const matches=periods.filter(p=>hour>=p.start&&hour<p.end);
  return matches.length===1?Number(matches[0].rate):NaN;
