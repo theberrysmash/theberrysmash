@@ -1,3 +1,6 @@
+# 2026-12-20 — Executive mobile design batch 1
+Owner selected option 4 and approved full viewport menu and named customer cards. Commit 47b16f6ceda4a45995e4060a57a82bf65f114a58 implements fixed overlay, close/Escape/resize handling, body scroll lock, mobile customer cards using existing choose/profile flow, executive overview/customer summaries. Existing profile modal retained, not yet executive restyled. Source readback verified; build/browser QA pending, including keyboard focus and overlay scroll. Next apply approved executive style to remaining admin pages and profile, then consolidated preview. No DB or production changes. Previous mobile preview superseded for design acceptance.
+
 # 2026-12-20 — Mobile admin preview READY
 Source readback verified mobile toggle and three-column calendar. No automatic preview for b79fae5a4437eb8ce127e8455efd334f3ded240a; created one preview dpl_Cxr8s6RV3WZbnTo7bJAy1LJGSNa7, exact SHA READY at https://courtflow-ccgbx03sz-iseany.vercel.app/admin. Build passed; authenticated rendered mobile/desktop tests unavailable through current tools, owner acceptance required. Customer menu/feedback unchanged; all-tab/table/dialog acceptance outstanding. Next mobile browser verification, fix regressions if any, explicit production approval, resume turnover. No DB or production changes.
 
