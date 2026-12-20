@@ -1175,7 +1175,7 @@ function CustomerApp() {
     }
     load();return()=>{active=false;};
   },[currentUserId,panelOpen,pricingRefresh]);
-  const basePrice = courtSettings.status ? configuredDateSlotsPrice(courtSettings.hourly_rate,courtSettings.daily_rate_periods,courtSettings.advanced_rate_rules,selectedDate,selected.map(s=>s.hour)) : NaN;
+  const basePrice = courtSettings.status ? configuredDateSlotsPrice(courtSettings.daily_rate_periods,courtSettings.advanced_rate_rules,selectedDate,selected.map(s=>s.hour)) : NaN;
   const selectedMethod = payment==="balance"?{id:"balance",isBalance:true}:(customerMode==="manual_approval"?manualMethods.map(m=>({...m})):PAYMENT_METHODS).find((m) => m.id === payment) || null;
   const totalPrice = computeTotal(basePrice, selectedMethod);
   const lastCheckoutPrice=useRef(null);
@@ -2600,7 +2600,7 @@ function CustomerApp() {
                   {selected.map((s) => (
                     <div key={s.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, padding: "4px 0" }}>
                       <span>{s.label}</span>
-                      <span>{quoteLabel(courtSettings.status ? configuredDateSlotRate(courtSettings.hourly_rate,courtSettings.daily_rate_periods,courtSettings.advanced_rate_rules,selectedDate,s.hour) : NaN)}</span>
+                      <span>{quoteLabel(courtSettings.status ? configuredDateSlotRate(courtSettings.daily_rate_periods,courtSettings.advanced_rate_rules,selectedDate,s.hour) : NaN)}</span>
                     </div>
                   ))}
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: COLORS.muted, padding: "4px 0" }}>
@@ -4583,8 +4583,6 @@ function AdminView({ courtId, adminId, onLogout, logoutBusy }) {
   const [courtLoadError,setCourtLoadError]=useState(false),[hoursNotice,setHoursNotice]=useState("");
   const courtRequest=useRef(0),courtWriteLock=useRef(false);
   const [savedHours,setSavedHours]=useState(null);
-  const [savedHourlyRate,setSavedHourlyRate]=useState(null);
-  const [draftHourlyRate,setDraftHourlyRate]=useState("");
   const [draftPeriods,setDraftPeriods]=useState([]);
   const [savedPeriods,setSavedPeriods]=useState(null);
   const [draftRules,setDraftRules]=useState([]),[savedRules,setSavedRules]=useState([]);
@@ -4663,7 +4661,7 @@ function AdminView({ courtId, adminId, onLogout, logoutBusy }) {
   const walkReady=walkLoad==="ready"&&walkSnapshot?.courtId===operationalCourtId&&walkSnapshot?.date===walkInDate;
   const walkHours=walkReady?walkInChoices(walkSnapshot,operationalCourtId,walkInDate,todayStr(),walkClock):[];
   const walkDurations=walkInDurations(walkHours,walkInHour);
-  const walkRate=walkReady?configuredDateSlotsPrice(walkSnapshot.court.hourly_rate,walkSnapshot.court.daily_rate_periods,walkSnapshot.court.advanced_rate_rules,walkInDate,Array.from({length:walkInDuration},(_,i)=>walkInHour+i)):NaN;
+  const walkRate=walkReady?configuredDateSlotsPrice(walkSnapshot.court.daily_rate_periods,walkSnapshot.court.advanced_rate_rules,walkInDate,Array.from({length:walkInDuration},(_,i)=>walkInHour+i)):NaN;
   const walkMaxDate=walkReady?addMonths(todayStr(),walkSnapshot.months):undefined;
   const walkCanSave=walkReady&&!walkInSaving&&!walkUncertain&&walkCashReceived&&!!walkInName.trim()&&Number.isFinite(walkRate)&&walkRate>0&&walkDurations.includes(walkInDuration);
   function openWalkIn(date=todayStr()){
@@ -4699,29 +4697,12 @@ function AdminView({ courtId, adminId, onLogout, logoutBusy }) {
   },[walkInOpen,walkHours.join(","),walkInHour,walkInDuration]);
   useEffect(()=>{setWalkCashReceived(false);},[walkInDate,walkInHour,walkInDuration,walkRate,walkInName,walkInPhone]);
 
-  async function saveHourlyRate() {
-    if (!courtId || !courtReady || !rateSupported || courtWriteLock.current) return;
-    const rate=Number(draftHourlyRate);
-    if (!/^\d+(\.\d{1,2})?$/.test(draftHourlyRate.trim()) || !validHourlyRate(rate)) {setRateMessage("Enter a positive rate with up to two decimal places within the supported payment storage range.");return;}
-    if(rate===savedHourlyRate)return;
-    if(!window.confirm("Change the hourly rate for new bookings to ₱"+rate.toFixed(2)+"? Existing payment quotations and bookings retain their recorded amounts."))return;
-    courtWriteLock.current=true;setRateSaving(true);setRateMessage("");
-    try {
-      const {data,error}=await supabaseAdmin.from("courts").update({hourly_rate:rate}).eq("id",courtId).eq("hourly_rate",savedHourlyRate).eq("rate_editing_enabled",true).select("hourly_rate").single();
-      if(error||Number(data?.hourly_rate)!==rate){setRateMessage("Rate change could not be confirmed. Check refreshed settings.");setWalkRefresh(v=>v+1);await loadCourtSettings();return;}
-      setSavedHourlyRate(rate);setDraftHourlyRate(String(rate));setWalkRefresh(v=>v+1);setRateMessage("Hourly rate saved.");
-    } catch {setRateMessage("Rate change could not be confirmed. Check refreshed settings.");setWalkRefresh(v=>v+1);await loadCourtSettings();}
-    finally {courtWriteLock.current=false;setRateSaving(false);}
-  }
-
   const [configCourtReady,setConfigCourtReady]=useState(false);
   const [configCourtLoadError,setConfigCourtLoadError]=useState(false);
   const [configRateSupported,setConfigRateSupported]=useState(false);
   const [configCourtHoursStart,setConfigCourtHoursStart]=useState("05:00");
   const [configCourtHoursEnd,setConfigCourtHoursEnd]=useState("23:00");
   const [configSavedHours,setConfigSavedHours]=useState(null);
-  const [configSavedHourlyRate,setConfigSavedHourlyRate]=useState(null);
-  const [configDraftHourlyRate,setConfigDraftHourlyRate]=useState("");
   const [configSavedPeriods,setConfigSavedPeriods]=useState(null);
   const [configDraftPeriods,setConfigDraftPeriods]=useState([]);
   const [configSavedRules,setConfigSavedRules]=useState([]);
