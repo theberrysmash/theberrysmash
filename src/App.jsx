@@ -1076,7 +1076,7 @@ function CustomerApp() {
   const mobileMenuToggle=useRef(null);
   const [showTerms, setShowTerms] = useState(false);
   const [courtId, setCourtId] = useState(null);
-  const [courtSettings, setCourtSettings] = useState({ hours_start: "06:00:00", hours_end: "23:00:00", status: null, hourly_rate: null });
+  const [courtSettings, setCourtSettings] = useState({ hours_start: "06:00:00", hours_end: "23:00:00", status: null, daily_rate_periods: null, advanced_rate_rules: [] });
   const customerCourtRequest=useRef(0);
   const [customerCourtError,setCustomerCourtError]=useState(false);
   const [customerCourts,setCustomerCourts]=useState([]);
@@ -1231,15 +1231,15 @@ function CustomerApp() {
   async function refreshCustomerCourt(){
     const request=++customerCourtRequest.current;
     try{
-      const {data:rows,error}=await supabase.from("courts").select("id,name,booking_enabled,hours_start,hours_end,status,hourly_rate,daily_rate_periods,advanced_rate_rules").order("name");
+      const {data:rows,error}=await supabase.from("courts").select("id,name,booking_enabled,hours_start,hours_end,status,daily_rate_periods,advanced_rate_rules").order("name");
       const primary=Array.isArray(rows)&&rows.filter(c=>c.name==="Court 1").length===1?rows.find(c=>c.name==="Court 1"):null;
       const matches=Array.isArray(rows)?rows.filter(c=>c.name===selectedCourtRef.current):[];
       const data=primary&&matches.length===1?{...matches[0],status:primary.status}:null;
       if(request!==customerCourtRequest.current)return false;
-      if(error||!data?.id||!validMaintenanceMode(data.status)||!validCourtHours(data.hours_start?.slice(0,5),data.hours_end?.slice(0,5))||!validConfiguredRate(data.hourly_rate))throw Error("Court unavailable");
+      if(error||!data?.id||!validMaintenanceMode(data.status)||!validCourtHours(data.hours_start?.slice(0,5),data.hours_end?.slice(0,5)))throw Error("Court unavailable");
       setCustomerCourts(rows);
       setCourtId(data.id);
-      setCourtSettings(previous=>previous.booking_enabled===data.booking_enabled&&previous.status===data.status&&previous.hours_start===data.hours_start&&previous.hours_end===data.hours_end&&previous.hourly_rate===Number(data.hourly_rate)&&JSON.stringify(previous.daily_rate_periods)===JSON.stringify(data.daily_rate_periods)&&JSON.stringify(previous.advanced_rate_rules)===JSON.stringify(data.advanced_rate_rules)?previous:{booking_enabled:data.booking_enabled,hours_start:data.hours_start,hours_end:data.hours_end,status:data.status,hourly_rate:Number(data.hourly_rate),daily_rate_periods:data.daily_rate_periods,advanced_rate_rules:data.advanced_rate_rules});
+      setCourtSettings(previous=>previous.booking_enabled===data.booking_enabled&&previous.status===data.status&&previous.hours_start===data.hours_start&&previous.hours_end===data.hours_end&&JSON.stringify(previous.daily_rate_periods)===JSON.stringify(data.daily_rate_periods)&&JSON.stringify(previous.advanced_rate_rules)===JSON.stringify(data.advanced_rate_rules)?previous:{booking_enabled:data.booking_enabled,hours_start:data.hours_start,hours_end:data.hours_end,status:data.status:Number(data.hourly_rate),daily_rate_periods:data.daily_rate_periods,advanced_rate_rules:data.advanced_rate_rules});
       setCustomerCourtError(false);return true;
     }catch{if(request===customerCourtRequest.current){setCourtSettings(previous=>({...previous,status:null}));setCustomerCourts([]);setCustomerCourtError(true);}return false;}
   }
@@ -3745,7 +3745,7 @@ function validateAdminAvailability(rows){
 }
 function validateWalkInSnapshot(courtId,date,ct,slots,closures,settings){
   const court=ct.data,months=settings.data?.advance_booking_months;
-  if(ct.error||slots.error||settings.error||!court||court.booking_enabled!==true||!validMaintenanceMode(court.status)||!validCourtHours(court.hours_start?.slice(0,5),court.hours_end?.slice(0,5))||!validConfiguredRate(court.hourly_rate)||!Number.isInteger(months)||months<1||months>12)throw Error("Availability unavailable");
+  if(ct.error||slots.error||settings.error||!court||court.booking_enabled!==true||!validMaintenanceMode(court.status)||!validCourtHours(court.hours_start?.slice(0,5),court.hours_end?.slice(0,5))||!Number.isInteger(months)||months<1||months>12)throw Error("Availability unavailable");
   return {courtId,date,court,availability:validateAdminAvailability(slots.data),closures:completeFinancialRows(closures,false),months};
 }
 function validateAdminCalendar(court,bookingRows,availabilityRows,closureRows){
@@ -4650,12 +4650,12 @@ function AdminView({ courtId, adminId, onLogout, logoutBusy }) {
     setCourtReady(false);setCourtLoadError(false);
     if(!courtId)return false;
     try{
-      const {data,error}=await supabaseAdmin.from("courts").select("hours_start,hours_end,status,hourly_rate,rate_editing_enabled,daily_rate_periods,advanced_rate_rules").eq("id",courtId).single();
+      const {data,error}=await supabaseAdmin.from("courts").select("hours_start,hours_end,status,rate_editing_enabled,daily_rate_periods,advanced_rate_rules").eq("id",courtId).single();
       if(request!==courtRequest.current)return false;
-      if(error||!data||!validMaintenanceMode(data.status)||!validCourtHours(data.hours_start.slice(0,5),data.hours_end.slice(0,5))||!validHourlyRate(data.hourly_rate)||typeof data.rate_editing_enabled!=="boolean")throw Error("Court settings unavailable");
+      if(error||!data||!validMaintenanceMode(data.status)||!validCourtHours(data.hours_start.slice(0,5),data.hours_end.slice(0,5))||typeof data.rate_editing_enabled!=="boolean")throw Error("Court settings unavailable");
       setCourtHoursStart(data.hours_start.slice(0,5));setCourtHoursEnd(data.hours_end.slice(0,5));setCourtStatus(data.status);setDraftMaintenance(data.status);
       setRateSupported(data.rate_editing_enabled===true);
-      setSavedRules(data.advanced_rate_rules);setDraftRules(data.advanced_rate_rules);setSavedPeriods(data.daily_rate_periods);setDraftPeriods(data.daily_rate_periods??[{start:Number(data.hours_start.slice(0,2)),end:Number(data.hours_end.slice(0,2)),rate:Number(data.hourly_rate)}]);setSavedHours([data.hours_start.slice(0,5),data.hours_end.slice(0,5)]);setCourtReady(true);return true;
+      setSavedRules(data.advanced_rate_rules);setDraftRules(data.advanced_rate_rules);setSavedPeriods(data.daily_rate_periods);setDraftPeriods(data.daily_rate_periods??[]);setSavedHours([data.hours_start.slice(0,5),data.hours_end.slice(0,5)]);setCourtReady(true);return true;
     }catch{if(request===courtRequest.current){setCourtLoadError(true);setRateSupported(false);}return false;}
   }
   const walkReady=walkLoad==="ready"&&walkSnapshot?.courtId===operationalCourtId&&walkSnapshot?.date===walkInDate;
@@ -4677,7 +4677,7 @@ function AdminView({ courtId, adminId, onLogout, logoutBusy }) {
       if(running||walkInLock.current)return;running=true;
       try{
         const [ct,slots,closures,settings]=await Promise.all([
-          supabaseAdmin.from("courts").select("hours_start,hours_end,status,hourly_rate,daily_rate_periods,advanced_rate_rules,booking_enabled").eq("id",operationalCourtId).single(),
+          supabaseAdmin.from("courts").select("hours_start,hours_end,status,daily_rate_periods,advanced_rate_rules,booking_enabled").eq("id",operationalCourtId).single(),
           supabaseAdmin.rpc("berry_calendar_availability",{p_court:operationalCourtId,p_date:walkInDate}),
           supabaseAdmin.from("closures").select("*",{count:"exact"}).or(`court_id.eq.${operationalCourtId},court_id.is.null`),
           supabaseAdmin.from("berry_booking_settings").select("advance_booking_months").eq("id",1).single()
@@ -4717,9 +4717,9 @@ function AdminView({ courtId, adminId, onLogout, logoutBusy }) {
     setConfigCourtReady(false);setConfigCourtLoadError(false);setConfigRateSupported(false);
     if(!configCourtId)return false;
     try{
-      const {data,error}=await supabaseAdmin.from("courts").select("hours_start,hours_end,hourly_rate,rate_editing_enabled,daily_rate_periods,advanced_rate_rules").eq("id",configCourtId).single();
+      const {data,error}=await supabaseAdmin.from("courts").select("hours_start,hours_end,rate_editing_enabled,daily_rate_periods,advanced_rate_rules").eq("id",configCourtId).single();
       if(request!==configRequest.current||configContext.current!==configCourtId)return false;
-      if(error||!data||!validCourtHours(data.hours_start.slice(0,5),data.hours_end.slice(0,5))||!validHourlyRate(data.hourly_rate)||!Array.isArray(data.advanced_rate_rules))throw Error("Configuration unavailable");
+      if(error||!data||!validCourtHours(data.hours_start.slice(0,5),data.hours_end.slice(0,5))||!Array.isArray(data.advanced_rate_rules))throw Error("Configuration unavailable");
       setConfigCourtHoursStart(data.hours_start.slice(0,5));setConfigCourtHoursEnd(data.hours_end.slice(0,5));
       setConfigSavedHours([data.hours_start.slice(0,5),data.hours_end.slice(0,5)]);
       
