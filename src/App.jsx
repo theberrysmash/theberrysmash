@@ -3113,7 +3113,7 @@ function CustomerEventsPage({userId,onLogin,profile,balanceReady,reloadProfile,r
 
   return <section id="events" className="cf-scroll-section" style={{padding:"56px 32px",background:"#fff"}}>
     <div style={{maxWidth:960,margin:"0 auto",display:"grid",gap:20}}>
-      <header style={{textAlign:"center"}}><span className="berry-kicker">THE BERRY SMASH / EVENTS</span><h2 className="cf-heading" style={{fontSize:30,margin:"8px 0"}}>Play together.</h2><p style={{color:COLORS.muted,margin:0}}>Open play, community sessions and special court events.</p></header>
+      <header style={{textAlign:"center"}}><span className="berry-kicker">THE BERRY SMASH / EVENTS</span><h2 className="cf-heading" style={{fontSize:30,margin:"8px 0"}}>Play together.</h2><p style={{color:COLORS.muted,margin:0}}>Open plays, tournaments and exclusive court events.</p></header>
       {notice&&<p role="status" style={{...panel,background:COLORS.pineLight}}>{notice}</p>}
       {error&&!selected&&<p role="alert" style={{...panel,color:COLORS.danger}}>{error}</p>}
       {state!=="ready"?<div style={panel}><p role="status">{state==="error"?"Events unavailable.":"Loading events…"}</p><button className="cf-btn" style={secondary} onClick={load}>Refresh</button></div>:
@@ -4053,7 +4053,7 @@ function AdminEvents({courtId}) {
     if(lock.current||row.status!=="draft")return;
     setEditingId(row.id);setPoster(null);uploadedPoster.current=row.poster_path||null;
     setForm({
-      title:row.title||"",description:row.description||"",event_type:row.event_type||"other",event_date:row.event_date,
+      title:row.title||"",description:row.description||"",event_type:["open_play","tournament","exclusive_event"].includes(row.event_type)?row.event_type:"open_play",event_date:row.event_date,
       start_time:String(row.start_time).slice(0,5),end_time:String(row.end_time).slice(0,5),capacity:row.capacity??10,
       reserve_court:!!row.reserve_court,registration_mode:row.registration_mode==="paid"?"paid":"free",fee:row.fee||"",
       visibility:row.visibility||"public",registration_access:row.registration_access||"disabled",
