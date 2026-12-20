@@ -1,3 +1,6 @@
+# 2026-12-20 — Mobile admin preview READY
+Source readback verified mobile toggle and three-column calendar. No automatic preview for b79fae5a4437eb8ce127e8455efd334f3ded240a; created one preview dpl_Cxr8s6RV3WZbnTo7bJAy1LJGSNa7, exact SHA READY at https://courtflow-ccgbx03sz-iseany.vercel.app/admin. Build passed; authenticated rendered mobile/desktop tests unavailable through current tools, owner acceptance required. Customer menu/feedback unchanged; all-tab/table/dialog acceptance outstanding. Next mobile browser verification, fix regressions if any, explicit production approval, resume turnover. No DB or production changes.
+
 # CURRENT STATE — Mobile admin acceptance correction
 Owner screenshots demonstrated mobile navigation stretching and calendar/report overflow; owner approved mobile-only corrections before turnover. Commit b79fae5a4437eb8ce127e8455efd334f3ded240a adds expandable navigation, three-column mobile schedule, report containment and input width constraints. Desktop navigation and business logic retained. Source readback only; build and browser acceptance pending, including all tabs, tables and dialogs at 320/360/390/430px and desktop regression. Customer menu/feedback overlap separately noted, not changed. No DB changes or production promotion. Next consolidated preview and mobile acceptance, then turnover.
 
