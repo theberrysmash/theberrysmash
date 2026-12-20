@@ -3940,7 +3940,7 @@ function CustomerDirectory({customers,search,setSearch,saveNote,savingNoteId,onC
   const [noteBaseline,setNoteBaseline]=useState("");
   const [sort,setSort]=useState("recent");
   const [directoryTool,setDirectoryTool]=useState(null);
-  useEffect(()=>{if(directoryTool==="search"&&window.matchMedia("(max-width:600px)").matches)document.getElementById("berry-customer-search")?.focus();},[directoryTool]);
+  useEffect(()=>{if(directoryTool==="search"&&window.matchMedia("(max-width:630px)").matches)document.getElementById("berry-customer-search")?.focus();},[directoryTool]);
   const [page,setPage]=useState(0);
   const money=n=>Number(n||0).toLocaleString("en-PH",{style:"currency",currency:"PHP"});
   const customer=customers.find(c=>c.id===selected);
@@ -5379,7 +5379,7 @@ dialog::backdrop{background:#102b3599}
 @media(max-width:1024px){.berry-payment-workspace{grid-template-columns:1fr}}
 .berry-customer-tools,.berry-customer-tool-fields{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
 .berry-customer-tool-icons{display:none}
-@media(max-width:600px){
+@media(max-width:630px){
 .berry-customer-tools{display:contents}
 .berry-customer-tool-icons{display:flex;gap:8px;margin-left:auto}
 .berry-customer-tool-icons>button{display:grid;place-items:center;width:44px!important;min-height:44px;padding:0!important;background:white;color:var(--palette-deep-sage);border:1px solid var(--palette-sage);border-radius:8px}
