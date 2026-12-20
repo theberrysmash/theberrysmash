@@ -4402,7 +4402,7 @@ function closureDraft(courtId,type,date,start,end,weekday,reason,today){
   }
   return row;
 }
-function AdminView({ courtId, adminId }) {
+function AdminView({ courtId, adminId, onLogout, logoutBusy }) {
   // Facility maintenance and payment settings retain the primary court identity.
   const [operationalCourtId,setOperationalCourtId]=useState(courtId);
   const [operationalCourts,setOperationalCourts]=useState([]);
@@ -4907,8 +4907,8 @@ function AdminView({ courtId, adminId }) {
 
   return (
     <div className="berry-admin-shell" style={{"--brand-primary":"var(--palette-deep-sage)","--brand-primary-dark":"var(--palette-deep-sage)","--brand-secondary-dark":"var(--palette-deep-sage)","--brand-secondary":"var(--palette-sage)"}}>
-      <button id="berry-admin-menu-open" type="button" className="berry-admin-mobile-toggle" aria-expanded={mobileAdminMenu} aria-controls="berry-admin-navigation" onClick={()=>setMobileAdminMenu(v=>!v)}><span>{tabs.find(t=>t.id===adminTab)?.label}</span><Menu size={22}/></button>
-      <nav id="berry-admin-navigation" className={"berry-admin-nav"+(mobileAdminMenu?" is-open":"")} aria-label="Administration"><div className="berry-admin-menu-header"><strong>The Berry Smash</strong><button id="berry-admin-menu-close" type="button" aria-label="Close navigation" onClick={()=>setMobileAdminMenu(false)}><X size={24}/></button></div><p className="berry-admin-nav-label">WORKSPACE</p>
+      <header className="berry-admin-mobile-header"><div><strong>The Berry Smash</strong><small>ADMIN STUDIO</small></div><button id="berry-admin-menu-open" type="button" className="berry-admin-mobile-toggle" aria-label="Open navigation" aria-expanded={mobileAdminMenu} aria-controls="berry-admin-navigation" onClick={()=>setMobileAdminMenu(true)}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></header>
+      <nav id="berry-admin-navigation" className={"berry-admin-nav"+(mobileAdminMenu?" is-open":"")} aria-label="Administration"><div className="berry-admin-menu-header"><div><strong>The Berry Smash</strong><small>ADMIN STUDIO</small></div><button id="berry-admin-menu-close" type="button" aria-label="Close navigation" onClick={()=>setMobileAdminMenu(false)}><X size={24}/></button></div><p className="berry-admin-nav-label">WORKSPACE</p>
         {tabs.map((t) => (
           <Fragment key={t.id}>
           {t.id==="bookings"&&<p className="berry-admin-nav-label">DAILY OPERATIONS</p>}
@@ -4924,6 +4924,7 @@ function AdminView({ courtId, adminId }) {
           </button>
           </Fragment>
         ))}
+        <div className="berry-admin-mobile-logout"><button type="button" disabled={logoutBusy} onClick={onLogout}>{logoutBusy?"Logging out…":"Log out"}</button></div>
       </nav>
 
       <main className="berry-admin-main" inert={mobileAdminMenu?true:undefined}>
@@ -5342,7 +5343,7 @@ function AdminApp() {
         .cf-input { width: 100%; height: 40px; border-radius: 8px; border: 1px solid ${COLORS.border}; padding: 0 12px; font-size: 14px; box-sizing: border-box; background: #fff; font-family: inherit; }
         .cf-label { font-size: 12px; color: ${COLORS.muted}; display: block; margin-bottom: 4px; }
       `}</style>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "18px 32px", background:"var(--palette-white)", borderBottom: `1px solid ${COLORS.border}` }}>
+      <div className="berry-admin-desktop-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "18px 32px", background:"var(--palette-white)", borderBottom: `1px solid ${COLORS.border}` }}>
         <div style={{ fontFamily: "var(--font-display)", fontSize: 20, color: COLORS.onyx, letterSpacing: 0.5 }}>The Berry Smash admin</div>
         <button className="cf-btn" disabled={loading} onClick={handleAdminLogout} style={{ background: "none", fontSize: 13, color: COLORS.muted }}>
           {loading?"Logging out…":"Log out"}
@@ -5382,10 +5383,16 @@ dialog::backdrop{background:#102b3599}
 .berry-hub-columns{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
 .berry-hub-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:16px 0}
 @media(max-width:760px){.berry-hub-columns{grid-template-columns:1fr}}
-.berry-admin-mobile-toggle,.berry-admin-menu-header,.berry-mobile-customer-list,.berry-executive-summary{display:none}
+.berry-admin-mobile-header,.berry-admin-mobile-logout,.berry-admin-mobile-toggle,.berry-admin-menu-header,.berry-mobile-customer-list,.berry-executive-summary{display:none}
 @media(max-width:760px){
-.berry-admin-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start}
-.berry-admin-mobile-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 16px;padding:12px 14px;min-height:44px;border:1px solid var(--palette-sage);border-radius:8px;background:white;color:var(--palette-ink);font:inherit}
+.berry-admin-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start}
+.berry-admin-desktop-header{display:none!important}
+.berry-admin-mobile-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:white;border-bottom:1px solid var(--palette-sage)}
+.berry-admin-mobile-header strong,.berry-admin-menu-header strong{display:block;white-space:nowrap;font-family:var(--font-display);font-size:20px;font-weight:500;color:var(--palette-ink)}
+.berry-admin-mobile-header small,.berry-admin-menu-header small{display:block;font-size:10px;letter-spacing:1px;color:var(--palette-deep-sage)}
+.berry-admin-mobile-toggle{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border:0;background:transparent;color:var(--palette-berry);cursor:pointer}
+.berry-admin-mobile-logout{display:block;margin-top:auto;padding-top:16px;border-top:1px solid var(--palette-sage)}
+.berry-admin-mobile-logout button{color:var(--palette-berry);background:transparent;padding:12px 14px}
 .berry-admin-nav{display:none;padding:8px 16px;border-right:0;border-bottom:1px solid var(--palette-sage)}
 .berry-executive-summary{display:grid;gap:8px;background:var(--palette-deep-sage);color:white;border-radius:16px;padding:20px;margin:16px 0;min-width:0}
 .berry-executive-summary strong{font-size:28px;line-height:1.2;overflow-wrap:anywhere}
@@ -5401,9 +5408,9 @@ dialog::backdrop{background:#102b3599}
 .berry-admin-main .berry-admin-rental-metrics>div{background:transparent;color:white;min-width:0;padding:6px;border:0}
 .berry-admin-main .berry-admin-rental-metrics small,.berry-admin-main .berry-admin-rental-metrics strong,.berry-admin-main .berry-admin-rental-metrics span{color:white}
 .berry-admin-main .berry-admin-rental-metric-icon{display:none}
-.berry-admin-nav.is-open{display:block;position:fixed;inset:0;z-index:10000;overflow-y:auto;overscroll-behavior:contain;padding:env(safe-area-inset-top,0px) 16px 24px;background:var(--palette-blush)}
+.berry-admin-nav.is-open{display:flex;flex-direction:column;position:fixed;inset:0;z-index:10000;overflow-y:auto;overscroll-behavior:contain;padding:env(safe-area-inset-top,0px) 16px 24px;background:var(--palette-blush)}
 .berry-admin-menu-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;margin-bottom:12px;border-bottom:1px solid var(--palette-sage)}
-.berry-admin-menu-header button{width:44px;color:var(--palette-berry);background:transparent;display:grid;place-items:center}
+.berry-admin-nav .berry-admin-menu-header button{width:44px;min-width:44px;flex:0 0 44px;height:44px;color:var(--palette-berry);background:transparent;display:grid;place-items:center;padding:0;margin:0}
 .berry-admin-nav.is-open .berry-admin-nav-label{display:block}
 .berry-desktop-customer-list{display:none}
 .berry-mobile-customer-list{display:grid}
@@ -5418,7 +5425,7 @@ dialog::backdrop{background:#102b3599}
 .berry-executive-overview>button:first-child strong,.berry-executive-customers>div:first-child strong{font-size:30px!important}
 .berry-admin-nav-label{display:none}
 .berry-admin-nav button{width:100%;min-height:44px}
-.berry-admin-main{grid-row:3;padding:16px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.berry-admin-main{grid-row:2;padding:16px;min-width:0;max-width:100%;overflow-wrap:anywhere}
 .berry-admin-main section,.berry-admin-main section>div,.berry-admin-main .berry-hub-metrics,.berry-admin-reports,.berry-admin-reports>section,.berry-admin-schedule,.berry-admin-schedule>section{min-width:0;max-width:100%}
 .berry-admin-slot-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .berry-admin-slot-grid>*{min-width:0;white-space:normal}
@@ -5428,7 +5435,7 @@ dialog::backdrop{background:#102b3599}
 .berry-admin-main input,.berry-admin-main select,.berry-admin-main textarea{max-width:100%;min-width:0}
 .berry-admin-main dialog{max-width:94vw}
 }
-`}</style>{error&&<p role="alert" style={{padding:"0 24px",color:COLORS.danger}}>{error}</p>}<AdminView key={authorized} courtId={courtId} adminId={authorized} />
+`}</style>{error&&<p role="alert" style={{padding:"0 24px",color:COLORS.danger}}>{error}</p>}<AdminView key={authorized} courtId={courtId} adminId={authorized} onLogout={handleAdminLogout} logoutBusy={loading} />
     </div>
   );
 }
