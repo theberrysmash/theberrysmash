@@ -3815,12 +3815,12 @@ function OperationsHub({courtId,courtName="Court 1",customers,adminDisplayName,o
 }
 
 function AdminScheduleGroups({slots,renderSlot}) {
-  return <div style={{display:"grid",gap:12,margin:"12px 0"}}>
+  return <div className="berry-admin-schedule" style={{display:"grid",gap:12,margin:"12px 0"}}>
     {["Morning","Afternoon","Evening"].map((label,i)=>{
       const group=slots.filter(({h})=>(h<11?0:h<17?1:2)===i);
       return group.length>0&&<section key={label} aria-label={label}>
         <h4 style={{fontSize:12,fontWeight:600,color:COLORS.muted,margin:"0 0 6px"}}>{label}</h4>
-        <div style={{overflowX:"auto"}}><div style={{display:"grid",gridTemplateColumns:"repeat(6,minmax(76px,1fr))",gap:8}}>{group.map(renderSlot)}</div></div>
+        <div style={{overflowX:"auto"}}><div className="berry-admin-slot-grid" style={{display:"grid",gridTemplateColumns:"repeat(6,minmax(76px,1fr))",gap:8}}>{group.map(renderSlot)}</div></div>
       </section>;
     })}
   </div>;
@@ -4006,10 +4006,10 @@ function RevenueReports({courtId}) {
   const sum=(rows,key)=>rows.reduce((s,r)=>s+financialCents(r[key]),0)/100;
   const panel={background:"#fff",border:"1px solid "+COLORS.border,borderRadius:12,padding:18};
   const methods=[["cash","Cash walk-ins"],["manual","Manual payment"],["balance","Account balance"],["gcash","GCash gateway"],["qrph","QR Ph gateway"]];
-  return <div style={{display:"grid",gap:18}}>
+  return <div className="berry-admin-reports" style={{display:"grid",gap:18}}>
     <div className="berry-hub-heading"><div><h2 style={{fontSize:26,margin:"0 0 6px"}}>Revenue &amp; reports</h2><p style={{margin:0,color:COLORS.muted}}>Operating summary · Philippine time</p></div><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><select aria-label="Report period" className="cf-input" style={{width:150}} value={period} onChange={e=>setPeriod(Number(e.target.value))}><option value={1}>Daily</option><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option></select><input aria-label="Report end date" type="date" className="cf-input" style={{width:155}} value={date} onChange={e=>{if(e.target.value)setDate(e.target.value);}}/><button className="cf-btn" onClick={()=>setRefresh(v=>v+1)}>Refresh</button></div></div>
     {error?<p role="alert" style={panel}>Report could not be verified. Refresh to retry.</p>:!report?<p role="status">Loading report…</p>:<>
-      <section style={panel}><h3 style={{margin:"0 0 6px"}}>Verified manual payment activity</h3><p style={{fontSize:13,color:COLORS.muted,marginBottom:18}}>Amounts by verification date · not a complete cash ledger</p>{(()=>{const days=Array.from({length:period},(_,i)=>{const d=addDays(from,i);return {d,value:sum(report.payments.filter(p=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(p.reviewed_at))===d),"amount")};});const max=Math.max(1,...days.map(d=>d.value));return <div style={{overflowX:"auto"}}><div style={{display:"flex",alignItems:"end",gap:12,minWidth:Math.max(280,days.length*78),padding:"8px 4px"}}>{days.map(d=><div key={d.d} style={{flex:1,minWidth:64,textAlign:"center"}}><div style={{height:160,display:"flex",flexDirection:"column",justifyContent:"end",gap:6}}><small style={{fontSize:11,fontWeight:600}}>{money(d.value)}</small><div title={d.d+" · "+money(d.value)} style={{height:Math.max(2,d.value/max*125),background:COLORS.pine,borderRadius:"5px 5px 0 0"}}/></div><small style={{display:"block",borderTop:"1px solid "+COLORS.border,paddingTop:8,color:COLORS.muted}}>{d.d.slice(5)}</small></div>)}</div></div>;})()}</section>
+      <section style={panel}><h3 style={{margin:"0 0 6px"}}>Verified manual payment activity</h3><p style={{fontSize:13,color:COLORS.muted,marginBottom:18}}>Amounts by verification date · not a complete cash ledger</p>{(()=>{const days=Array.from({length:period},(_,i)=>{const d=addDays(from,i);return {d,value:sum(report.payments.filter(p=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(p.reviewed_at))===d),"amount")};});const max=Math.max(1,...days.map(d=>d.value));return <div style={{overflowX:"auto"}}><div style={{display:"flex",alignItems:"end",gap:12,minWidth:days.length===1?0:Math.max(280,days.length*78),padding:"8px 4px"}}>{days.map(d=><div key={d.d} style={{flex:1,minWidth:64,textAlign:"center"}}><div style={{height:160,display:"flex",flexDirection:"column",justifyContent:"end",gap:6}}><small style={{fontSize:11,fontWeight:600}}>{money(d.value)}</small><div title={d.d+" · "+money(d.value)} style={{height:Math.max(2,d.value/max*125),background:COLORS.pine,borderRadius:"5px 5px 0 0"}}/></div><small style={{display:"block",borderTop:"1px solid "+COLORS.border,paddingTop:8,color:COLORS.muted}}>{d.d.slice(5)}</small></div>)}</div></div>;})()}</section>
       <section style={panel}><h3 style={{marginTop:0}}>Court usage · {formatDateLabel(from)} – {formatDateLabel(date)}</h3><div className="berry-hub-metrics">{[["Reserved court value",money(sum(report.slots,"price"))],["Hours reserved",report.slots.length],["Cash walk-in rental value",money(sum(report.slots.filter(s=>s.bookings.payment_method==="cash"),"price"))]].map(([label,value])=><div key={label} style={panel}><small style={{color:COLORS.muted}}>{label}</small><strong style={{display:"block",fontSize:24,marginTop:8}}>{value}</strong></div>)}</div><p className="berry-help">Based on active booked slots for the selected playing dates, not the date money was received.</p>
       <table style={{width:"100%",borderCollapse:"collapse",fontSize:14}}><thead><tr style={{textAlign:"left"}}><th>Payment method</th><th>Hours</th><th style={{textAlign:"right"}}>Rental value</th></tr></thead><tbody>{[...methods,["other","Unclassified method"]].map(([key,label])=>{const rows=report.slots.filter(s=>key==="other"?!methods.some(m=>m[0]===s.bookings.payment_method):s.bookings.payment_method===key);return <tr key={key} style={{borderTop:"1px solid "+COLORS.border}}><td style={{padding:"12px 0"}}>{label}</td><td>{rows.length}</td><td style={{textAlign:"right"}}>{money(sum(rows,"price"))}</td></tr>;})}</tbody></table></section>
       <section style={panel}><h3 style={{marginTop:0}}>Manual payments verified in this period</h3><div className="berry-hub-metrics">{[["Verified payments",report.payments.length],["Rental component",money(sum(report.payments,"rental_amount"))],["Processing fees",money(sum(report.payments,"processing_fee"))],["Verified total",money(sum(report.payments,"amount"))]].map(([label,value])=><div key={label} style={panel}><small style={{color:COLORS.muted}}>{label}</small><strong style={{display:"block",fontSize:24,marginTop:8}}>{value}</strong></div>)}</div><p className="berry-help">Grouped by administrator verification date. Excludes simulated void transactions. Do not add these totals to court usage figures; the same booking may appear in both sections. This is not a bank reconciliation or complete cash ledger.</p></section>
@@ -4425,6 +4425,8 @@ function AdminView({ courtId, adminId }) {
     return()=>{active=false;};
   },[adminId]);
   const [adminTab, setAdminTab] = useState("dashboard");
+  const [mobileAdminMenu,setMobileAdminMenu]=useState(false);
+  useEffect(()=>{setMobileAdminMenu(false);},[adminTab]);
   const [settingsPage,setSettingsPage]=useState(null);
   const [bookingMode, setBookingMode] = useState(null);
   const [savedMonths,setSavedMonths]=useState(null);
@@ -4902,7 +4904,8 @@ function AdminView({ courtId, adminId }) {
 
   return (
     <div className="berry-admin-shell" style={{"--brand-primary":"var(--palette-deep-sage)","--brand-primary-dark":"var(--palette-deep-sage)","--brand-secondary-dark":"var(--palette-deep-sage)","--brand-secondary":"var(--palette-sage)"}}>
-      <nav className="berry-admin-nav" aria-label="Administration"><p className="berry-admin-nav-label">WORKSPACE</p>
+      <button type="button" className="berry-admin-mobile-toggle" aria-expanded={mobileAdminMenu} aria-controls="berry-admin-navigation" onClick={()=>setMobileAdminMenu(v=>!v)}><span>{tabs.find(t=>t.id===adminTab)?.label}</span><ChevronDown size={18}/></button>
+      <nav id="berry-admin-navigation" className={"berry-admin-nav"+(mobileAdminMenu?" is-open":"")} aria-label="Administration"><p className="berry-admin-nav-label">WORKSPACE</p>
         {tabs.map((t) => (
           <Fragment key={t.id}>
           {t.id==="bookings"&&<p className="berry-admin-nav-label">DAILY OPERATIONS</p>}
@@ -4910,7 +4913,7 @@ function AdminView({ courtId, adminId }) {
           <button type="button"
             key={t.id}
             aria-current={adminTab===t.id?"page":undefined}
-            disabled={customerActionBusy||!!savingNoteId} onClick={() => {setSettingsPage(null);setAdminTab(t.id);if(t.id==="customers")loadCustomers();}}
+            disabled={customerActionBusy||!!savingNoteId} onClick={() => {setMobileAdminMenu(false);setSettingsPage(null);setAdminTab(t.id);if(t.id==="customers")loadCustomers();}}
             style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px", borderRadius: 8, cursor: "pointer", marginBottom: 4, background: adminTab === t.id ? "var(--palette-berry)" : "transparent", color: adminTab === t.id ? "var(--palette-white)" : "var(--palette-ink)", fontWeight: adminTab === t.id ? 600 : 400, fontSize: 14 }}
           >
             <t.icon size={16} />
@@ -5375,7 +5378,24 @@ dialog::backdrop{background:#102b3599}
 .berry-hub-columns{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
 .berry-hub-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:16px 0}
 @media(max-width:760px){.berry-hub-columns{grid-template-columns:1fr}}
-@media(max-width:760px){.berry-admin-shell{grid-template-columns:minmax(0,1fr)}.berry-admin-nav{display:flex;overflow-x:auto;gap:4px;padding:8px;border-right:0;border-bottom:1px solid ${COLORS.border}}.berry-admin-nav-label{display:none}.berry-admin-nav button{width:auto;flex-shrink:0}.berry-admin-main{padding:16px}.berry-admin-main table{min-width:620px}}
+.berry-admin-mobile-toggle{display:none}
+@media(max-width:760px){
+.berry-admin-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start}
+.berry-admin-mobile-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 16px;padding:12px 14px;min-height:44px;border:1px solid var(--palette-sage);border-radius:8px;background:white;color:var(--palette-ink);font:inherit}
+.berry-admin-nav{display:none;padding:8px 16px;border-right:0;border-bottom:1px solid var(--palette-sage)}
+.berry-admin-nav.is-open{display:block}
+.berry-admin-nav-label{display:none}
+.berry-admin-nav button{width:100%;min-height:44px}
+.berry-admin-main{grid-row:3;padding:16px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.berry-admin-main section,.berry-admin-main section>div,.berry-admin-main .berry-hub-metrics,.berry-admin-reports,.berry-admin-reports>section,.berry-admin-schedule,.berry-admin-schedule>section{min-width:0;max-width:100%}
+.berry-admin-slot-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.berry-admin-slot-grid>*{min-width:0;white-space:normal}
+.berry-admin-reports{grid-template-columns:minmax(0,1fr)}
+.berry-admin-reports .berry-hub-metrics{grid-template-columns:minmax(0,1fr)!important}
+.berry-admin-reports table{width:100%;min-width:0;table-layout:fixed}
+.berry-admin-main input,.berry-admin-main select,.berry-admin-main textarea{max-width:100%;min-width:0}
+.berry-admin-main dialog{max-width:94vw}
+}
 `}</style>{error&&<p role="alert" style={{padding:"0 24px",color:COLORS.danger}}>{error}</p>}<AdminView key={authorized} courtId={courtId} adminId={authorized} />
     </div>
   );
