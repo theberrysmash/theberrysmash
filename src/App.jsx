@@ -4654,7 +4654,7 @@ function AdminView({ courtId, adminId, onLogout, logoutBusy }) {
       if(request!==courtRequest.current)return false;
       if(error||!data||!validMaintenanceMode(data.status)||!validCourtHours(data.hours_start.slice(0,5),data.hours_end.slice(0,5))||!validHourlyRate(data.hourly_rate)||typeof data.rate_editing_enabled!=="boolean")throw Error("Court settings unavailable");
       setCourtHoursStart(data.hours_start.slice(0,5));setCourtHoursEnd(data.hours_end.slice(0,5));setCourtStatus(data.status);setDraftMaintenance(data.status);
-      setSavedHourlyRate(Number(data.hourly_rate));setDraftHourlyRate(String(data.hourly_rate));setRateSupported(data.rate_editing_enabled===true);
+      setRateSupported(data.rate_editing_enabled===true);
       setSavedRules(data.advanced_rate_rules);setDraftRules(data.advanced_rate_rules);setSavedPeriods(data.daily_rate_periods);setDraftPeriods(data.daily_rate_periods??[{start:Number(data.hours_start.slice(0,2)),end:Number(data.hours_end.slice(0,2)),rate:Number(data.hourly_rate)}]);setSavedHours([data.hours_start.slice(0,5),data.hours_end.slice(0,5)]);setCourtReady(true);return true;
     }catch{if(request===courtRequest.current){setCourtLoadError(true);setRateSupported(false);}return false;}
   }
@@ -4722,7 +4722,7 @@ function AdminView({ courtId, adminId, onLogout, logoutBusy }) {
       if(error||!data||!validCourtHours(data.hours_start.slice(0,5),data.hours_end.slice(0,5))||!validHourlyRate(data.hourly_rate)||!Array.isArray(data.advanced_rate_rules))throw Error("Configuration unavailable");
       setConfigCourtHoursStart(data.hours_start.slice(0,5));setConfigCourtHoursEnd(data.hours_end.slice(0,5));
       setConfigSavedHours([data.hours_start.slice(0,5),data.hours_end.slice(0,5)]);
-      setConfigSavedHourlyRate(Number(data.hourly_rate));setConfigDraftHourlyRate(String(data.hourly_rate));
+      
       setConfigSavedPeriods(data.daily_rate_periods);setConfigDraftPeriods(data.daily_rate_periods??[]);
       setConfigSavedRules(data.advanced_rate_rules);setConfigDraftRules(data.advanced_rate_rules);setConfigRateSupported(data.rate_editing_enabled===true);setConfigCourtReady(true);return true;
     }catch{if(request===configRequest.current)setConfigCourtLoadError(true);return false;}
