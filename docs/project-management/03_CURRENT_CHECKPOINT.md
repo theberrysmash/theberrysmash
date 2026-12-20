@@ -1,3 +1,6 @@
+# CURRENT STATE — Customer directory responsive controls
+Owner accepted overview and requested mobile search/filter icons, desktop unchanged. Commit 09442a2740ed1bf2eca39192a23b4e3b05de91e2 adds accessible toggle controls at <=600px, search focus and existing sort dropdown, preserves query/sort state and handlers. Source readback passed. Preview dpl_DVzJ4H3n6krHpkyiSJwjRvP7s9PQ https://courtflow-7xapoovw2-iseany.vercel.app/admin initiated; visual acceptance pending. No DB or production changes. Next verify build and owner mobile/desktop directory acceptance, remaining admin tabs and release approval.
+
 # CURRENT STATE — Owner-approved overview refinement
 Owner superseded compact button with full-width walk-in action aligned to adjacent sections, and requested date-only subtitle. Implemented d3ece98823f0d0797e880772f7c442f90fcb6707 in src/App.jsx; source readback passed, refresh behavior unchanged. Preview dpl_HfWJpvjBvLxo1dsd9dcSiWD1QwCk https://courtflow-a3nx86zqg-iseany.vercel.app/admin initiated. Prior responsive preview READY; visual acceptance still pending across devices and admin pages. No DB or production changes. Next verify build and owner visual acceptance.
 
