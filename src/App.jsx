@@ -1239,7 +1239,7 @@ function CustomerApp() {
       if(error||!data?.id||!validMaintenanceMode(data.status)||!validCourtHours(data.hours_start?.slice(0,5),data.hours_end?.slice(0,5)))throw Error("Court unavailable");
       setCustomerCourts(rows);
       setCourtId(data.id);
-      setCourtSettings(previous=>previous.booking_enabled===data.booking_enabled&&previous.status===data.status&&previous.hours_start===data.hours_start&&previous.hours_end===data.hours_end&&JSON.stringify(previous.daily_rate_periods)===JSON.stringify(data.daily_rate_periods)&&JSON.stringify(previous.advanced_rate_rules)===JSON.stringify(data.advanced_rate_rules)?previous:{booking_enabled:data.booking_enabled,hours_start:data.hours_start,hours_end:data.hours_end,status:data.status:Number(data.hourly_rate),daily_rate_periods:data.daily_rate_periods,advanced_rate_rules:data.advanced_rate_rules});
+      setCourtSettings(previous=>previous.booking_enabled===data.booking_enabled&&previous.status===data.status&&previous.hours_start===data.hours_start&&previous.hours_end===data.hours_end&&JSON.stringify(previous.daily_rate_periods)===JSON.stringify(data.daily_rate_periods)&&JSON.stringify(previous.advanced_rate_rules)===JSON.stringify(data.advanced_rate_rules)?previous:{booking_enabled:data.booking_enabled,hours_start:data.hours_start,hours_end:data.hours_end,status:data.status,daily_rate_periods:data.daily_rate_periods,advanced_rate_rules:data.advanced_rate_rules});
       setCustomerCourtError(false);return true;
     }catch{if(request===customerCourtRequest.current){setCourtSettings(previous=>({...previous,status:null}));setCustomerCourts([]);setCustomerCourtError(true);}return false;}
   }
@@ -5823,9 +5823,9 @@ function PaymentSettings({courtId}) {
       const [a,b,rateResult] = await Promise.all([
         supabaseAdmin.from("berry_payment_channels").select("id,label,kind,enabled,account_name,account_number,instructions,qr_path,fee_type,fee_value",{count:"exact"}).order("label"),
         supabaseAdmin.from("berry_booking_settings").select("manual_payment_minutes").eq("id",1).single(),
-        supabaseAdmin.from("courts").select("hourly_rate").eq("id",courtId).single()
+        supabaseAdmin.from("courts").select("daily_rate_periods").eq("id",courtId).single()
       ]);
-      setExampleRate(!rateResult.error&&validConfiguredRate(rateResult.data?.hourly_rate)?Number(rateResult.data.hourly_rate):null);
+      setExampleRate(!rateResult.error&&validDailySchedule(rateResult.data?.daily_rate_periods)?configuredBasePrice(rateResult.data.daily_rate_periods,1):null);
       setChannels(validatePaymentSettingsSnapshot(a,b)); setMinutes(String(b.data.manual_payment_minutes)); setReady(true);
     } catch { setError("Unable to load payment settings. Please retry."); }
     finally { setLoading(false); }
