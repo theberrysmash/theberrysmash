@@ -263,3 +263,16 @@ Operator reported extra overview scrolling and explicitly requested combined hea
 
 
 2026-12-20: Owner explicitly approved permanent test financial cleanup. Exact rehearsed transaction with COMMIT archived staged/6.8-prelaunch-cleanup-20261220-approved.sql commit 751288da336ca7fe389a9c74ff0425ac6367af97, executed successfully. Independent readback zero bookings, slots, manual payments, ledger, holds, email events, confirmation queue and wallet. 13 profiles/auth accounts, 3 admins retained; Court1 maintenance_booking enabled with 200/250 rates, Courts2–5 disabled. Event records and storage excluded. Fresh readable backup retained; full restore and second copy unverified. Next verify exact cumulative release candidate/build, obtain production approval, smoke test protected production then separate reopening approval. No deployment or reopening yet.
+
+## E7 — Events final acceptance gate (2026-12-21)
+- [x] Backend authorization/privacy review: event draft validation, approved event types, invitation/private/unlisted access, capacity/deadline/duplicate and court-conflict enforcement verified.
+- [x] Financial state review: balance/GCash transitions, withdrawn-payment reconciliation, facility cancellation, reschedule expiry/decline and refund routing verified without mutating genuine financial records.
+- [x] Admin integration source: Payments event verification/refunds, Bookings event visibility, Overview summaries and Revenue & Reports server-side event aggregates implemented and committed.
+- [x] Notification infrastructure: dedicated event worker/scheduler active; registration/withdrawal email suppression and critical lifecycle notification paths reviewed.
+- [x] Storage authorization policy review: event payment receipts owner-scoped plus admin read; refund proofs admin-only; public poster read only for referenced public published/completed events.
+- [x] Live E7 migrations archived under supabase/migrations using applied migration timestamps and SQL.
+- [x] Customer Events synchronization fallback committed: visible-page 15-second refresh plus focus/visibility refresh.
+- [ ] Controlled authenticated browser acceptance: invitation flow, customer registration/payment UI, receipt upload and admin signed receipt view, refund-proof upload/view and cross-role visibility.
+- [ ] Controlled critical lifecycle email inbox acceptance during event cancellation/reschedule/refund test; do not generate unrelated standalone email.
+- [ ] Consolidated release candidate build/browser regression after deployment is intentionally resumed; current owner direction remains commit-only to conserve Vercel usage.
+- [ ] Explicit owner activation approval, then re-enable only the reviewed publish/register execution paths and verify post-activation privileges. Do not reopen Events before this gate.
