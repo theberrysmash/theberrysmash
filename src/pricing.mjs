@@ -27,7 +27,7 @@ export function configuredSlotsPrice(periods,hours){
 export function validDailySchedule(periods,open,close){
  if(!Number.isInteger(open)||!Number.isInteger(close)||open<0||close>23||open>=close||!Array.isArray(periods)||!periods.length)return false;
  if(periods.some(p=>!p||!Number.isInteger(p.start)||!Number.isInteger(p.end)||p.start<open||p.end>close||p.start>=p.end||!validConfiguredRate(p.rate)))return false;
- for(let h=open;h<close;h++)if(!Number.isFinite(configuredSlotRate(null,periods,h)))return false;
+ for(let h=open;h<close;h++)if(!Number.isFinite(configuredSlotRate(periods,h)))return false;
  return true;
 }
 
