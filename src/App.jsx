@@ -4742,7 +4742,7 @@ function AdminView({ courtId, adminId, onLogout, logoutBusy }) {
       setConfigCourtHoursStart(data.hours_start.slice(0,5));setConfigCourtHoursEnd(data.hours_end.slice(0,5));
       setConfigSavedHours([data.hours_start.slice(0,5),data.hours_end.slice(0,5)]);
       setConfigSavedHourlyRate(Number(data.hourly_rate));setConfigDraftHourlyRate(String(data.hourly_rate));
-      setConfigSavedPeriods(data.daily_rate_periods);setConfigDraftPeriods(data.daily_rate_periods??[{start:Number(data.hours_start.slice(0,2)),end:Number(data.hours_end.slice(0,2)),rate:Number(data.hourly_rate)}]);
+      setConfigSavedPeriods(data.daily_rate_periods);setConfigDraftPeriods(data.daily_rate_periods??[]);
       setConfigSavedRules(data.advanced_rate_rules);setConfigDraftRules(data.advanced_rate_rules);setConfigRateSupported(data.rate_editing_enabled===true);setConfigCourtReady(true);return true;
     }catch{if(request===configRequest.current)setConfigCourtLoadError(true);return false;}
   }
