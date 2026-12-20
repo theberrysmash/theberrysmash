@@ -1,3 +1,6 @@
+# 2026-12-20 — Mobile navigation correction
+Owner rejected header/dropdown and close alignment. Commit 7a82dd5a50bb41997853a6fd0c5b78f4927f2432 replaces mobile header with branding and two-line menu, moves existing logout handler into full-screen navigation footer, fixes close button width overriding nav button rule. Desktop header unchanged. Preview dpl_5PGVAo9YM94DSBHSxhioifekRkVW https://courtflow-c8wsnlgno-iseany.vercel.app/admin initiated; build and visual acceptance pending. Previous preview superseded. No database or production changes.
+
 # 2026-12-20 — Executive mobile batch 2
 Commit 0c85e7454a0ecb30aa71211cbe7b6561e57d4ca7 extends approved mobile styling to bookings, payments, events, rentals, reports, feedback, settings and customer profile header. Existing controls retained; profile remains existing modal. Source readback verified, consolidated preview dpl_45K9iJfJTbGfeycDCikxSnaMX8E5 https://courtflow-ovaj99i31-iseany.vercel.app/admin initiated; build and rendered acceptance pending. No DB changes or production promotion. Next verify build, all nine pages, overlay focus/scroll and desktop regression; explicit production approval then turnover. Customer menu/feedback overlap remains separate outstanding item.
 
