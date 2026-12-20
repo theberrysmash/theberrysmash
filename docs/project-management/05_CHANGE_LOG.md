@@ -1,3 +1,6 @@
+# 2026-12-20 — Mobile admin preview READY
+Source readback verified mobile toggle and three-column calendar. No automatic preview for b79fae5a4437eb8ce127e8455efd334f3ded240a; created one preview dpl_Cxr8s6RV3WZbnTo7bJAy1LJGSNa7, exact SHA READY at https://courtflow-ccgbx03sz-iseany.vercel.app/admin. Build passed; authenticated rendered mobile/desktop tests unavailable through current tools, owner acceptance required. Customer menu/feedback unchanged; all-tab/table/dialog acceptance outstanding. Next mobile browser verification, fix regressions if any, explicit production approval, resume turnover. No DB or production changes.
+
 # 2026-12-20 — Consolidated production release READY
 Official domain theberrysmash.com independently resolves dpl_GL2fRNZyMUip3KocsXruxjDCmjLu READY exact SHA 5c4c1e7c76c724486ab1f2096ed4afb04a066ef0; aliases apex and www. Rollback dpl_DN7Sno4MtRB3XxgN1pxE8RqyqewF. Admin grouped calendar and rental inquiry notice released with approval; no database changes, Court1 opening reserved to owners. Browser contact handler and post-release visual checks outstanding. Next Vercel client account phone verification/ownership transfer, no transfer or billing change yet.
 
