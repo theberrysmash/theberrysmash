@@ -1,3 +1,6 @@
+# CURRENT STATE — Mobile admin acceptance correction
+Owner screenshots demonstrated mobile navigation stretching and calendar/report overflow; owner approved mobile-only corrections before turnover. Commit b79fae5a4437eb8ce127e8455efd334f3ded240a adds expandable navigation, three-column mobile schedule, report containment and input width constraints. Desktop navigation and business logic retained. Source readback only; build and browser acceptance pending, including all tabs, tables and dialogs at 320/360/390/430px and desktop regression. Customer menu/feedback overlap separately noted, not changed. No DB changes or production promotion. Next consolidated preview and mobile acceptance, then turnover.
+
 # 2026-12-20 — Consolidated production release READY
 Official domain theberrysmash.com independently resolves dpl_GL2fRNZyMUip3KocsXruxjDCmjLu READY exact SHA 5c4c1e7c76c724486ab1f2096ed4afb04a066ef0; aliases apex and www. Rollback dpl_DN7Sno4MtRB3XxgN1pxE8RqyqewF. Admin grouped calendar and rental inquiry notice released with approval; no database changes, Court1 opening reserved to owners. Browser contact handler and post-release visual checks outstanding. Next Vercel client account phone verification/ownership transfer, no transfer or billing change yet.
 
