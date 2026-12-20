@@ -1,3 +1,6 @@
+# CURRENT STATE — Approved executive admin production release
+Owner authorized domain deployment. Exact READY preview SHA 3558dcb7b2b6d64d2b5f603dfeca9d7aef8d2cdd rebuilt for production dpl_9toBRKbBNjbZZgYxTwKQGpTP6gQn. Domain verification: pending at check. Previous production dpl_GL2fRNZyMUip3KocsXruxjDCmjLu retained rollback target. No database writes, maintenance changes, reopening or merge. Authenticated production smoke and remaining cross-device acceptance pending; then resume turnover.
+
 # CURRENT STATE — Customer directory breakpoint refinement
 Owner specified 630px inclusive instead of 600px. Commit 3558dcb7b2b6d64d2b5f603dfeca9d7aef8d2cdd synchronizes CSS and search focus media query; source readback passed. Preview dpl_9PgQsGVaRLB21c9daw1zZv85ChGx https://courtflow-ns2st65ex-iseany.vercel.app/admin initiated. Test at 630/631px and smaller widths; other acceptance gates unchanged. No DB or production changes.
 
