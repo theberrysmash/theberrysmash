@@ -57,7 +57,7 @@ Deno.serve(async req=>{
         const reason=String(job.payload?.reason||event.cancellation_reason||"Facility cancellation");
         subject="Event cancelled — "+event.title;
         message=event.title+" has been cancelled by The Berry Smash.\nOriginal schedule: "+when(event.event_date,event.start_time)+"\nReason: "+reason+
-          (registration.payment_method==="gcash"?"\nIf a verified GCash refund is due, open My Account to choose account balance, GCash or bank refund.":"");
+          (registration.payment_method==="gcash"?"\nIf a verified GCash refund is due, open My Account to choose account balance or a GCash refund.":"");
       }else if(job.kind==="rescheduled"){
         if(!job.reschedule_id||event.status!=="published"||!["confirmed","admin_unpaid"].includes(registration.state)){if(await finish("skipped"))skipped++;continue;}
         const [{data:change,error:changeError},{data:response,error:responseError}]=await Promise.all([
