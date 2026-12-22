@@ -73,12 +73,10 @@ Deno.serve(async req=>{
         const {data:refund,error:refundError}=await db.from("berry_event_refund_requests")
           .select("id,registration_id,user_id,amount,status,preference_deadline").eq("registration_id",registration.id).maybeSingle();
         if(refundError)throw Error("Refund lookup failed");
-        if(!refund||refund.user_id!==job.user_id||refund.status!=="awaiting_preference"||!refund.preference_deadline||
-           Date.parse(refund.preference_deadline)<=Date.now()){if(await finish("skipped"))skipped++;continue;}
+        if(!refund||refund.user_id!==job.user_id||refund.status!=="awaiting_preference"){if(await finish("skipped"))skipped++;continue;}
         subject="Choose your event refund — "+event.title;
         message="A "+money(refund.amount)+" refund is available for "+event.title+
-          ".\nChoose account balance, GCash or bank refund in My Account by "+deadline(refund.preference_deadline)+
-          ".\nIf you do not choose by the deadline, the amount will be credited automatically to your account balance.";
+          ".\nChoose account balance or a GCash refund in My Account. There is no automatic conversion deadline; your refund choice remains available until you select a method.";
       }else if(job.kind==="refund_completed"){
         const {data:refund,error:refundError}=await db.from("berry_event_refund_requests")
           .select("registration_id,user_id,amount,status,preference,completed_at").eq("registration_id",registration.id).maybeSingle();
