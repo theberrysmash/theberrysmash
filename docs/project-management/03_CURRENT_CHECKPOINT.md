@@ -1,3 +1,19 @@
+# CURRENT STATE — 2026-12-23 CONSOLIDATED PREVIEW CANDIDATE BOUNDARY
+
+🟢 Rollback-safe reciprocal conflict acceptance passed in both directions: an active payment hold is rejected over an existing booked slot, and a booked slot is rejected over an active payment hold. Both guards serialize on the same court/date advisory transaction lock. Test fixtures were rolled back; no live booking/payment data changed.
+
+🟢 Current branch source readback confirms React/Vite build script and schedule-authoritative pricing module remain present. This is static source verification only; an actual vite/Vercel build is not claimed yet.
+
+🟢 Events least-privilege correction is staged at supabase/pending/e7_event_registration_least_privilege.sql (commit f7c4a981ed5b4a5aba0928671866a2955fc7beb5). It removes anon direct table access and leaves authenticated SELECT only under existing RLS; registration mutations remain guarded RPC-mediated. The SQL passed rollback-only live pretesting but is NOT activated and requires release activation approval.
+
+🟢 Long-term continuity corrected to canonical repository theberrysmash/theberrysmash and startup records 01–10 in commit 5788a14dd1b2dde0a104c10956b98c42fd3e5a75.
+
+🟡 Remaining release-candidate gates: actual build/consolidated preview; deployed-browser cross-role customer/admin/Events/real-Storage regression; device/browser acceptance; corrected refund-choice inbox acceptance; leaked-password protection activation before turnover; explicit Events/client acceptance. No Vercel deployment, production promotion, or shared-database privilege activation in this batch.
+
+**Exact next action:** prepare/verify the exact consolidated source SHA and deployment delta, then request/perform one consolidated preview when justified; activate staged database hardening only with explicit approval and verify immediately afterward.
+
+---
+
 # CURRENT STATE — 2026-12-23 PHASE 5 CONSOLIDATED NON-BROWSER QA
 
 🟢 **Verified without deployment:** server-side 12-hour reschedule and balance-conversion boundary; operating-hours/closure/enabled-court/future-slot guards; reciprocal booked-slot/payment-hold conflict triggers enabled; manual GCash creation/review service mediation and admin confirmation checks; maintenance/Admin View service/admin authorization; Court 1 enabled and Courts 2–5 disabled.
