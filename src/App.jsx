@@ -4514,7 +4514,8 @@ function AdminView({ courtId, adminId, onLogout, logoutBusy }) {
   const [cancelBookingBusy,setCancelBookingBusy]=useState(false);
   const [bookingAvailability,setBookingAvailability]=useState(null);
   const [bookingCourt,setBookingCourt]=useState(null);
-  const [bookingClosures,setBookingClosures]=useState([]);\n  const [bookingEvents,setBookingEvents]=useState([]);
+  const [bookingClosures,setBookingClosures]=useState([]);
+  const [bookingEvents,setBookingEvents]=useState([]);
   useEffect(()=>{
     if(adminTab!=="bookings"||!operationalCourtId)return;
     let active=true;
