@@ -1,3 +1,19 @@
+# CURRENT STATE — 2026-12-23 E7 EVENTS ACCEPTANCE / EMAIL WORKER ALIGNMENT
+
+🟢 **Backend lifecycle acceptance passed (rollback-only where synthetic data was required):** admin draft/publish/catalog; free registration; duplicate/capacity protection; non-admin publish denial; paid agreement + 15-minute hold; receipt submission/admin approval; payment rejection; customer withdrawal; reschedule accept/decline; private invitation registration; invitation rotation/revocation; unlisted/hidden catalog privacy; registration deadline enforcement; stale 15-minute hold capacity release; facility cancellation; verified-GCash open-ended refund routing. No persistent synthetic financial/event data was retained.
+
+🟢 **Access/security:** authenticated publish/register grants were temporarily enabled for acceptance; function-level authorization remains enforced. Anonymous execution remains blocked for inspected admin event financial/reporting functions, which contain explicit administrator guards.
+
+🟢 **Schedulers:** `berry_event_process_deadlines()` and the dedicated event email worker are active every minute. Stale email jobs in `sending` for >15 minutes are quarantined to `uncertain` to avoid blind duplicate sends.
+
+🟢 **Event email worker corrected:** deployed `berry-send-event-notifications` version 2. Open-ended GCash refund-choice notifications no longer require `preference_deadline`, no longer promise automatic balance conversion, and cancellation wording offers only account balance or GCash. Repository commits: `2cfde0f678b7d82a335fa0c90783f40790a89be4`, `361511632f9f03e008980abea39eef0cc6553821`. Existing queue evidence includes accepted cancellation and reschedule emails.
+
+🟡 **Remaining E7 release gates:** authenticated browser acceptance for Storage upload/signed URL and cross-role UI flow; actual inbox acceptance for the corrected open-ended refund-choice email; consolidated release-candidate browser regression after deployment resumes; explicit owner decision on final publish/register activation/grant state. No Vercel deployment was performed in this batch.
+
+**Exact next action:** verify remaining event admin-add-participant/deadline behavior and UI/backend integration evidence without deployment, then isolate browser/inbox-only acceptance gates.
+
+---
+
 # CURRENT STATE — Schedule-only pricing dependency retirement
 Owner confirmed the physical courts.hourly_rate compatibility column may remain if removing it risks operational interruption, but it is non-authoritative: PHP300 is not a fallback and new pricing depends solely on configured daily/advanced schedules. Live migrations 20261220205946 and 20261220224358 make missing/invalid schedules fail closed, add schedule-only pricing overloads, and remove c.hourly_rate from booking validation, balance/manual payment, admin walk-in and court activation functions. Court 1 remains 05:00–15:00 PHP200 and 15:00–23:00 PHP250; read-only verification returned 200 at hours 5/14 and 250 at 15/22. Frontend App.jsx now has zero hourly_rate references; obsolete flat-rate write/read/state paths and schedule synthesis were removed. Pricing API regression found during verification was fixed in commit 5f8fb36d11afb7107caa380431ea096b61092329; Payment Settings schedule example corrected in 2cc570d9f4eb10cc37adf676a419dad063fe7d54. Migration archive commit 23d8c57729f86d457d151499ff84d6a033ef2de0. No column drop, historical price rewrite, Vercel deployment, court activation or production promotion. Exact next action: resume E7 remaining release acceptance; keep compatibility column unless a later proven-safe retirement is necessary.
 
