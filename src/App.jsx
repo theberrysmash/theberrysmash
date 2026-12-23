@@ -4054,7 +4054,16 @@ function AdminEvents({courtId}) {
       setEvents(data);setLoading(false);return true;
     }catch{if(version===request.current){setEvents([]);setLoading(false);setError("Events could not be loaded. Refresh before making changes.");}return false;}
   }
-  useEffect(()=>{if(courtId)load();return()=>{++request.current;};},[courtId]);
+  useEffect(()=>{
+    if(!courtId)return;
+    let active=true;
+    load();
+    const refresh=()=>{if(active&&document.visibilityState==="visible"&&!lock.current)load();};
+    const id=setInterval(refresh,15000);
+    window.addEventListener("focus",refresh);
+    document.addEventListener("visibilitychange",refresh);
+    return()=>{active=false;clearInterval(id);window.removeEventListener("focus",refresh);document.removeEventListener("visibilitychange",refresh);++request.current;};
+  },[courtId]);
 
   function editDraft(row){
     if(lock.current||row.status!=="draft")return;
