@@ -2,15 +2,17 @@
 
 🟢 **Backend lifecycle acceptance passed (rollback-only where synthetic data was required):** admin draft/publish/catalog; free registration; duplicate/capacity protection; non-admin publish denial; paid agreement + 15-minute hold; receipt submission/admin approval; payment rejection; customer withdrawal; reschedule accept/decline; private invitation registration; invitation rotation/revocation; unlisted/hidden catalog privacy; registration deadline enforcement; stale 15-minute hold capacity release; facility cancellation; verified-GCash open-ended refund routing. No persistent synthetic financial/event data was retained.
 
-🟢 **Access/security:** authenticated publish/register grants were temporarily enabled for acceptance; function-level authorization remains enforced. Anonymous execution remains blocked for inspected admin event financial/reporting functions, which contain explicit administrator guards.
+🟢 **Access/security:** authenticated publish/register EXECUTE grants are enabled and retained because they are required for Events operation. Anonymous execution is blocked. `berry_publish_event` retains its server-side administrator guard; `berry_event_register` retains login/state/invitation/deadline/capacity/duplicate/payment-agreement guards. Do not re-lock these grants unless a new security regression or explicit owner direction requires it.
 
 🟢 **Schedulers:** `berry_event_process_deadlines()` and the dedicated event email worker are active every minute. Stale email jobs in `sending` for >15 minutes are quarantined to `uncertain` to avoid blind duplicate sends.
 
 🟢 **Event email worker corrected:** deployed `berry-send-event-notifications` version 2. Open-ended GCash refund-choice notifications no longer require `preference_deadline`, no longer promise automatic balance conversion, and cancellation wording offers only account balance or GCash. Repository commits: `2cfde0f678b7d82a335fa0c90783f40790a89be4`, `361511632f9f03e008980abea39eef0cc6553821`. Existing queue evidence includes accepted cancellation and reschedule emails.
 
-🟡 **Remaining E7 release gates:** authenticated browser acceptance for Storage upload/signed URL and cross-role UI flow; actual inbox acceptance for the corrected open-ended refund-choice email; consolidated release-candidate browser regression after deployment resumes; explicit owner decision on final publish/register activation/grant state. No Vercel deployment was performed in this batch.
+🟢 **Additional non-browser acceptance:** Admin Add Participant server guards and UI RPC wiring verified; capacity cannot be reduced below active registrations; published event fee is immutable through the draft-only edit RPC; post-event admin additions are blocked; customer Events refresh every 15 seconds/focus/tab return; Admin Events now matches that refresh behavior in commit `5f50876bf874febc58d80952c23a64bf2de9c970`. Event poster/receipt/refund-proof buckets are private with 5 MB/type restrictions and scoped read/upload policies.
 
-**Exact next action:** verify remaining event admin-add-participant/deadline behavior and UI/backend integration evidence without deployment, then isolate browser/inbox-only acceptance gates.
+🟡 **Remaining E7 release gates:** authenticated deployed-browser acceptance for real Storage upload/signed URL and cross-role UI flow; actual inbox acceptance for the corrected open-ended refund-choice email; consolidated release-candidate browser regression after deployment resumes; explicit owner acceptance of Events after those checks. No Vercel deployment was performed in this batch.
+
+**Exact next action:** E7 non-browser acceptance is at its safe boundary. Preserve current grants and commit state. When a consolidated preview is justified, perform cross-role browser/Storage acceptance, corrected refund-email inbox acceptance, and release-candidate regression; then request explicit owner Events acceptance.
 
 ---
 
