@@ -1,3 +1,19 @@
+# CURRENT STATE — 2026-12-23 PHASE 5 CONSOLIDATED NON-BROWSER QA
+
+🟢 **Verified without deployment:** server-side 12-hour reschedule and balance-conversion boundary; operating-hours/closure/enabled-court/future-slot guards; reciprocal booked-slot/payment-hold conflict triggers enabled; manual GCash creation/review service mediation and admin confirmation checks; maintenance/Admin View service/admin authorization; Court 1 enabled and Courts 2–5 disabled.
+
+🟢 **Financial integrity:** current balances/ledger contain no invalid values, orphan ledger users or duplicate event-refund credits. Three existing confirmed manual GCash records reconcile to valid paid/manual bookings with zero booking/slot amount mismatches. No stale awaiting-verification manual payments or stale payment-pending holds were found. Existing financial records were treated as genuine/uncertain and left untouched.
+
+🟢 **Auth/storage/email:** sensitive SECURITY DEFINER RPCs reviewed for intended auth/admin/ownership guards; private operational Storage buckets remain private with scoped event receipt/refund-proof/poster policies and 5 MB/type limits; profile financial/admin fields are protected by the enabled berry_guard_profile_financial_fields trigger. Manual-confirmation queue shows 3 accepted; event email queue shows 4 accepted and 1 intentionally skipped; no stuck/pending email queue observed; relevant workers remain active. No test email was sent.
+
+🟡 **Hardening/release gates:** berry_event_registrations still has unnecessary raw table privileges for anon/authenticated despite RLS; a rollback-only correction passed (anon none, authenticated SELECT only, mutations remain RPC-mediated) but was not activated on the shared live database. Supabase security advisor also reports leaked-password protection disabled; enable before turnover with explicit configuration approval. Existing advisor warnings for authenticated SECURITY DEFINER RPCs require intent review rather than blanket revocation because many are deliberate guarded APIs.
+
+🟡 **Remaining before consolidated preview:** complete safe runtime concurrency proof and any remaining source/build checks that do not consume Vercel; archive/activate the Events table privilege hardening only with approval. Browser-only gates remain consolidated cross-role customer/admin/Events/Storage regression, device/browser acceptance, corrected refund-choice inbox acceptance, and explicit owner Events/client acceptance. No Vercel deployment, production promotion, live financial mutation, or visible design change in this QA batch.
+
+**Exact next action:** run rollback-safe booking concurrency/conflict acceptance and source/build verification; then prepare one consolidated preview candidate rather than multiple deployments.
+
+---
+
 # CURRENT STATE — 2026-12-23 E7 EVENTS ACCEPTANCE / EMAIL WORKER ALIGNMENT
 
 🟢 **Backend lifecycle acceptance passed (rollback-only where synthetic data was required):** admin draft/publish/catalog; free registration; duplicate/capacity protection; non-admin publish denial; paid agreement + 15-minute hold; receipt submission/admin approval; payment rejection; customer withdrawal; reschedule accept/decline; private invitation registration; invitation rotation/revocation; unlisted/hidden catalog privacy; registration deadline enforcement; stale 15-minute hold capacity release; facility cancellation; verified-GCash open-ended refund routing. No persistent synthetic financial/event data was retained.
